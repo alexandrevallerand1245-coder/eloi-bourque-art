@@ -1,0 +1,409 @@
+{
+  "commissions_open": true,
+  "deposit_link": "",
+  "images": {
+    "home_portfolio": "/img/home-portfolio.jpg",
+    "home_comics": "/img/home-comics.jpg",
+    "home_commissions": "/img/art-02.jpg",
+    "about": "/img/img_2741.jpg"
+  },
+  "artworks": [
+    {
+      "image": "/img/art-01.jpg",
+      "title": "Novis Sòma",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-02.jpg",
+      "title": "The Cultists",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-03.jpg",
+      "title": "Siamese Twin Abomination",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-04.jpg",
+      "title": "Give us a hand",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-05.jpg",
+      "title": "Gurgle",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-06.jpg",
+      "title": "Ministopheles",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-07.jpg",
+      "title": "Retina of Madness",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-08.jpg",
+      "title": "Swamp Mother",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-09.jpg",
+      "title": "Uninvited",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-10.jpg",
+      "title": "Dryad",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-11.jpg",
+      "title": "Sven",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-12.jpg",
+      "title": "Cursed Genie",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-13.jpg",
+      "title": "Like a carrot on a stick",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-14.jpg",
+      "title": "Hangin' Around",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-15.jpg",
+      "title": "The [REDACTED] Ritual",
+      "hide_hover_title": false
+    },
+    {
+      "image": "/img/art-16.jpg",
+      "title": "Not so abandoned after all…",
+      "hide_hover_title": true
+    }
+  ],
+  "story1_pages": [
+    "/img/img_2538-1-1.jpg",
+    "/img/img_2539.jpg",
+    "/img/img_2540.jpg",
+    "/img/img_2541.jpg",
+    "/img/img_2542.jpg",
+    "/img/img_2543.jpg",
+    "/img/img_2544.jpg",
+    "/img/img_2545.jpg"
+  ],
+  "story2_pages": [
+    "/img/img_2591-4.jpg",
+    "/img/img_2592-2.jpg",
+    "/img/img_2593.jpg",
+    "/img/img_2594.jpg",
+    "/img/img_2595.jpg",
+    "/img/img_2596.jpg",
+    "/img/img_2597.jpg",
+    "/img/img_2598.jpg",
+    "/img/img_2599.jpg"
+  ],
+  "videos": [
+    {
+      "title": "Novis Sòma",
+      "title_fr": "",
+      "video": "/videos/process-03.mp4",
+      "cover": "/img/art-01.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "The Cultists",
+      "title_fr": "",
+      "video": "/videos/process-04.mp4",
+      "cover": "/img/art-02.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Siamese Twin Abomination",
+      "title_fr": "",
+      "video": "/videos/process-02.mp4",
+      "cover": "/img/art-03.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Give us a hand",
+      "title_fr": "",
+      "video": "/videos/process-05.mp4",
+      "cover": "/img/art-04.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Gurgle",
+      "title_fr": "",
+      "video": "/videos/process-01.mp4",
+      "cover": "/img/art-05.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Ministopheles",
+      "title_fr": "",
+      "video": "/videos/process-06.mp4",
+      "cover": "/img/art-06.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Retina of Madness",
+      "title_fr": "",
+      "video": "/videos/process-07.mp4",
+      "cover": "/img/art-07.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Swamp Mother",
+      "title_fr": "",
+      "video": "/videos/process-08.mp4",
+      "cover": "/img/art-08.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Uninvited",
+      "title_fr": "",
+      "video": "/videos/process-09.mp4",
+      "cover": "/img/art-09.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Dryad",
+      "title_fr": "",
+      "video": "/videos/process-10.mp4",
+      "cover": "/img/art-10.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Sven",
+      "title_fr": "",
+      "video": "/videos/process-12.mp4",
+      "cover": "/img/art-11.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Cursed Genie",
+      "title_fr": "",
+      "video": "/videos/process-13.mp4",
+      "cover": "/img/art-12.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Like a carrot on a stick",
+      "title_fr": "",
+      "video": "/videos/process-14.mp4",
+      "cover": "/img/art-13.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Hangin' Around",
+      "title_fr": "",
+      "video": "/videos/process-11.mp4",
+      "cover": "/img/art-14.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "The [REDACTED] Ritual",
+      "title_fr": "",
+      "video": "/videos/process-15.mp4",
+      "cover": "/img/art-15.jpg",
+      "vertical": true,
+      "ratio": "358/464"
+    },
+    {
+      "title": "Not so abandoned after all…",
+      "title_fr": "",
+      "video": "/videos/process-16.mp4",
+      "cover": "/img/art-16.jpg",
+      "vertical": true,
+      "ratio": "360/466"
+    }
+  ],
+  "commission_tiers": [
+    {
+      "title_en": "Sketch",
+      "title_fr": "Croquis",
+      "price": "",
+      "description_en": "A clean pencil or ink sketch. Also great for a quick portrait or a concept.",
+      "description_fr": "Un croquis net au crayon ou à l’encre. Idéal aussi pour un portrait rapide ou un concept.",
+      "image": "/img/tier-sketch.jpg"
+    },
+    {
+      "title_en": "Inked illustration",
+      "title_fr": "Illustration encrée",
+      "price": "",
+      "description_en": "A finished black-and-white inked piece. Background is optional.",
+      "description_fr": "Une œuvre encrée en noir et blanc. L’arrière-plan est facultatif.",
+      "image": "/img/tier-inked.jpg"
+    },
+    {
+      "title_en": "Full color",
+      "title_fr": "Pleine couleur",
+      "price": "",
+      "description_en": "A fully inked and colored illustration with an optional background. Ideal for covers, posters, album covers/vinyls, etc.",
+      "description_fr": "Une illustration entièrement encrée et colorée, avec un arrière-plan facultatif. Idéale pour couvertures, affiches, pochettes d’album ou de vinyle, etc.",
+      "image": "/img/tier-color.jpg"
+    },
+    {
+      "title_en": "Comic page",
+      "title_fr": "Page de BD",
+      "price": "",
+      "description_en": "A complete interior page: layout, panels, inks and colors. The story can come from your script.",
+      "description_fr": "Une page intérieure complète : mise en page, cases, encrage et couleurs. L’histoire peut venir de votre scénario.",
+      "image": "/img/img_2539.jpg"
+    }
+  ],
+  "text_en": {
+    "nav1": "Welcome",
+    "nav2": "About me",
+    "nav3": "Art portfolio",
+    "nav4": "Comic pages",
+    "nav6": "Process videos",
+    "h_wel": "Welcome",
+    "sub": "Eloi Bourque’s Art",
+    "band1": "ART PORTFOLIO",
+    "door1": "Art portfolio<small>Horror · Fantasy · Sci-fi</small>",
+    "band2": "COMIC PAGES",
+    "door2": "Comic pages<small>The Cycle of Torment · A Gothic Murder</small>",
+    "door3b": "COMMISSIONS",
+    "door3": "Commissions<small>Characters · Creatures · Comic pages</small>",
+    "h_about": "About me",
+    "a1": "From a very young age, I always had the instinct to grab the nearest pencil and draw. To find inspiration, I used to look up images on the Internet of my favorite characters from video games and movies, such as Slender Man and the Rake, Master Chief from <em>Halo</em>, knights from <em>Castle Crashers</em>, the Yautja from <em>Predator</em>, Jack from <em>Nightmare before Christmas</em>, and many more. I would scroll down curiously until I’d find a picture that intrigued me and would copy it.",
+    "a2": "Even though I was copying, it was crucial for my artistic development, since it made me understand key concepts like dynamism and three-dimensional space.",
+    "a3": "This hobby would continue on until we got the idea of taking art classes. I say “we” because my mother, funnily enough, after seeing my drawings, thought that courses would be a form of evaluation to see if my skills were worthy. Think of it as running diagnostics, but strictly for an artistic performance. She was very enthusiastic about finding me a teacher!",
+    "a4": "Once we found someone, we had the option to choose between private or public courses. I wanted to improve my art skills to the fullest, so taking private classes was a no-brainer. The tutor was a young gentleman freshly out of University in Quebec City named Guillaume Demers (see his artwork on Instagram <a href=\"https://www.instagram.com/gddessine/\" target=\"_blank\" rel=\"noopener\">@gddessine</a>).",
+    "a5": "The results of our so-called « diagnostics » turned out to be great, as Mr. Demers confirmed I was skilled enough to take more of his classes. As thrilled as I was, this was a sign that I would become a professional artist one day.",
+    "a6": "For two whole years he taught me tips and tricks on how to get better at sketching, inking and painting. With different mediums came homework, such as drawing dynamic poses, shading different shapes, texturing specific materials, practicing anatomy and perspective, etc. He’d also focus on my weaker points, like faces and their many expressions in different angles.",
+    "a7": "By the time I started my eighth grade I focused on school and became academically successful at the cost of stopping my art classes. Nonetheless, that didn’t stop me from drawing from time to time, as my passion for art never faded away.",
+    "a8": "After having completed many academic feats, I pondered on what I wanted to do in the future. I came to the conclusion that I wanted to focus once again on my artistic side. This decision led me here, with this website, constantly creating captivating characters and immersive stories.",
+    "a9": "Comic book artists such as my teacher Guillaume Demers, Bernie Wrightson, Sam Kieth, Frank Frazetta, Simon Bisley, Kelley Jones and Graham Ingles are my all-time favorites and constantly inspire me to pursue my artistic dreams and turn them into a reality.",
+    "a10": "When it comes to bringing people together to work on dream projects, the key to success is communicating. I love hearing people out, especially when it is time to create passionate stories. My goal is to create magic as a team!",
+    "a11": "Thank you for taking your time to read this. This website was a journey on its own to co-create, all thanks to my good friend Alexandre Vallerand (On Instagram <a href=\"https://www.instagram.com/alexandre_vallerand/\" target=\"_blank\" rel=\"noopener\">@alexandre_vallerand</a>). And now, my next journey awaits you!",
+    "h_port": "Art portfolio",
+    "l_port": "This page presents a generous sample of personal projects I’ve created. As I draw horror with great enthusiasm, I also seek great storytelling through my art with various looking monsters and ghouls while using different mediums. My goal has always been to present scenes with fascinating yet nightmarish characters. Practice makes perfect and each step gets me closer to turning my dream (or nightmare…) into a reality. Let’s make it work together!",
+    "pe_h": "New artwork coming soon",
+    "pe_p": "The portfolio is being updated with new pieces. Check back very soon!",
+    "h_com": "Comic pages",
+    "l_com": "This portfolio is made to demonstrate my skills in storytelling. I’ve been reading comic books for many years now and I thought I’d put myself to the test with these personally-crafted samples. Creating scary yet compelling stories is a passion of mine. Movies have also driven me to illustrate emotional and captivating scenes in the comic book format. My dream is to turn personal projects into a professional reality. Let’s make it work together!",
+    "st1": "Story I",
+    "st1t": "The Cycle of Torment",
+    "st2": "Story II",
+    "st2t": "A Gothic Murder",
+    "h_proc": "Process videos",
+    "l_proc": "This page presents the progress of each illustration from the first drawn line to the last drop of color. Each digital piece comes with a solid video quality to demonstrate my process and how I apply my abilities!",
+    "v_h": "First videos coming soon",
+    "v_p": "Follow me on Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a> to catch them first.",
+    "l_cm": "Thank you for considering working with me! When it comes down to commissions/contracts, communication is key. I am open to sketch, ink or color anything that is horror-related. Want me to draw you an original monster? Count me in. An already established character like Jason Voorhees or Frankenstein’s monster? You got it. Spongebob but with a horrifying twist to it? Yes, yes and yes.<br><br>What I don’t accept, however — with the utmost respect — are the following things: Furries; NSFW content (though naked monsters/humanoids are an exception); Anything non-horror-related. Thank you!",
+    "sp1": "<b>Request</b>Fill in the form below with your idea, references and deadline.",
+    "sp2": "<b>Quote &amp; deposit</b>I reply with a price and timeline. A 50% deposit books your spot.",
+    "sp3": "<b>Sketch</b>Not a necessary step, but can be useful. Ask in the description box as a request. You approve the rough sketch. Changes are welcome at this stage.",
+    "sp4": "<b>Delivery</b>I finish the piece. The balance is paid, then you get the full-resolution file. FYI, my digital art pieces are JPEG files.",
+    "tm1": "<h4>Gladly drawn</h4><ul><li>Monsters &amp; creatures</li><li>Horror &amp; gore</li><li>Fan art</li><li>Original characters</li><li>Comic pages</li></ul>",
+    "tm2": "<h4>Good to know</h4><ul><li>Commercial use: ask for a quote</li><li>I will most likely post the finished piece</li><li>Payment: Interac</li></ul>",
+    "f_h": "Request a commission",
+    "f1": "Name",
+    "f2": "Email",
+    "f3": "Type",
+    "f4": "Number of characters",
+    "f5": "Describe your idea",
+    "f6": "References (links)",
+    "f7": "Use",
+    "o1": "Personal",
+    "o2": "Commercial (book cover, merch, game…)",
+    "f8": "Deadline (optional)",
+    "f9": "Budget (optional)",
+    "f_send": "Send my request",
+    "f_pay": "Pay my deposit",
+    "f_note": "Sending opens your email app with everything filled in. Prefer Instagram? DM me at @acadian.artist.",
+    "c1": "Please contact me on my Gmail/Instagram/Facebook for any info!",
+    "c2": "See more of my artwork on Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a>",
+    "foot": "© 2026, ELOI BOURQUE’S ART. All rights reserved."
+  },
+  "text_fr": {
+    "nav1": "Accueil",
+    "nav2": "À propos",
+    "nav3": "Portfolio",
+    "nav4": "Pages de BD",
+    "nav6": "Vidéos de processus",
+    "h_wel": "Bienvenue",
+    "sub": "L’art d’Eloi Bourque",
+    "band1": "PORTFOLIO D’ART",
+    "door1": "Portfolio d’art<small>Horreur · Fantastique · Science-fiction</small>",
+    "band2": "PAGES DE<br>BANDE DESSINÉE",
+    "door2": "Pages de bande dessinée<small>The Cycle of Torment · A Gothic Murder</small>",
+    "door3b": "COMMISSIONS",
+    "door3": "Commissions<small>Personnages · Créatures · Pages de BD</small>",
+    "h_about": "À propos de moi",
+    "a1": "Depuis mon plus jeune âge, j’ai toujours eu le réflexe d’attraper le crayon le plus proche pour dessiner. Pour trouver l’inspiration, je cherchais sur Internet des images de mes personnages préférés de jeux vidéo et de films, comme Slender Man et le Rake, le Master Chief de <em>Halo</em>, les chevaliers de <em>Castle Crashers</em>, le Yautja de <em>Predator</em>, Jack de <em>Nightmare before Christmas</em>, et bien d’autres. Je faisais défiler les images avec curiosité jusqu’à en trouver une qui m’intriguait, puis je la recopiais.",
+    "a2": "Même si je copiais, c’était essentiel à mon développement artistique, car ça m’a fait comprendre des notions clés comme le dynamisme et l’espace en trois dimensions.",
+    "a3": "Ce passe-temps a continué jusqu’à ce qu’on ait l’idée de suivre des cours d’art. Je dis « on » parce que ma mère, assez drôlement, après avoir vu mes dessins, s’est dit que des cours serviraient à évaluer si mon talent en valait la peine. Voyez ça comme un diagnostic, mais strictement pour la performance artistique. Elle était très enthousiaste à l’idée de me trouver un professeur!",
+    "a4": "Une fois quelqu’un trouvé, on avait le choix entre des cours privés ou de groupe. Je voulais améliorer mes compétences au maximum, alors les cours privés allaient de soi. Mon professeur était un jeune homme fraîchement sorti de l’université à Québec, Guillaume Demers (voyez ses œuvres sur Instagram <a href=\"https://www.instagram.com/gddessine/\" target=\"_blank\" rel=\"noopener\">@gddessine</a>).",
+    "a5": "Les résultats de notre soi-disant « diagnostic » ont été excellents : M. Demers a confirmé que j’avais assez de talent pour suivre d’autres cours avec lui. Aussi ravi que je l’étais, c’était le signe que je deviendrais un jour artiste professionnel.",
+    "a6": "Pendant deux années complètes, il m’a enseigné des trucs et astuces pour m’améliorer en croquis, en encrage et en peinture. Chaque médium venait avec ses devoirs : dessiner des poses dynamiques, ombrer différentes formes, rendre la texture de matériaux précis, pratiquer l’anatomie et la perspective, etc. Il travaillait aussi mes points faibles, comme les visages et leurs nombreuses expressions sous différents angles.",
+    "a7": "Rendu en 8<sup>e</sup> année, je me suis concentré sur l’école et j’ai bien réussi mes études, au prix d’arrêter mes cours d’art. Ça ne m’a quand même pas empêché de dessiner de temps en temps, car ma passion pour l’art ne s’est jamais éteinte.",
+    "a8": "Après plusieurs réussites scolaires, j’ai réfléchi à ce que je voulais faire dans l’avenir. J’en suis venu à la conclusion que je voulais me consacrer de nouveau à mon côté artistique. Cette décision m’a mené ici, avec ce site, à créer sans relâche des personnages captivants et des histoires immersives.",
+    "a9": "Des artistes de bande dessinée comme mon professeur Guillaume Demers, Bernie Wrightson, Sam Kieth, Frank Frazetta, Simon Bisley, Kelley Jones et Graham Ingles sont mes préférés de tous les temps et m’inspirent constamment à poursuivre mes rêves artistiques et à en faire une réalité.",
+    "a10": "Quand vient le temps de réunir des gens autour de projets de rêve, la clé du succès, c’est la communication. J’adore écouter les autres, surtout quand vient le moment de créer des histoires passionnées. Mon but : créer de la magie en équipe!",
+    "a11": "Merci d’avoir pris le temps de lire ceci. Ce site a été une aventure en soi à cocréer, grâce à mon bon ami Alexandre Vallerand (sur Instagram <a href=\"https://www.instagram.com/alexandre_vallerand/\" target=\"_blank\" rel=\"noopener\">@alexandre_vallerand</a>). Et maintenant, ma prochaine aventure vous attend!",
+    "h_port": "Portfolio d’art",
+    "l_port": "Cette page présente un généreux échantillon de projets personnels que j’ai créés. Comme je dessine l’horreur avec beaucoup d’enthousiasme, je cherche aussi à raconter de bonnes histoires à travers mon art, avec des monstres et des goules de toutes sortes, en utilisant différents médiums. Mon but a toujours été de présenter des scènes avec des personnages fascinants, mais cauchemardesques. C’est en forgeant qu’on devient forgeron, et chaque étape me rapproche de mon rêve (ou de mon cauchemar…). Travaillons ensemble!",
+    "pe_h": "Nouvelles œuvres bientôt",
+    "pe_p": "Le portfolio est en cours de mise à jour avec de nouvelles pièces. Revenez très bientôt!",
+    "h_com": "Pages de BD",
+    "l_com": "Ce portfolio sert à démontrer mes talents de conteur. Je lis des bandes dessinées depuis de nombreuses années et j’ai voulu me mettre au défi avec ces échantillons faits de A à Z. Créer des histoires effrayantes, mais captivantes, est une de mes passions. Le cinéma m’a aussi poussé à illustrer des scènes émouvantes et saisissantes en format bande dessinée. Mon rêve est de transformer mes projets personnels en réalité professionnelle. Travaillons ensemble!",
+    "st1": "Histoire I",
+    "st1t": "The Cycle of Torment",
+    "st2": "Histoire II",
+    "st2t": "A Gothic Murder",
+    "h_proc": "Vidéos de processus",
+    "l_proc": "Cette page présente l’évolution de chaque illustration, du premier trait jusqu’à la dernière goutte de couleur. Chaque œuvre numérique est accompagnée d’une vidéo de bonne qualité qui montre mon processus et la façon dont j’applique mes compétences!",
+    "v_h": "Premières vidéos bientôt disponibles",
+    "v_p": "Suivez-moi sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a> pour les voir en premier.",
+    "l_cm": "Merci de penser à travailler avec moi! Quand il est question de commandes ou de contrats, la communication est la clé. Je suis ouvert à faire le croquis, l’encrage ou la couleur de tout ce qui touche à l’horreur. Vous voulez que je vous dessine un monstre original? Comptez sur moi. Un personnage déjà connu comme Jason Voorhees ou le monstre de Frankenstein? C’est parti. Bob l’éponge, mais avec une touche d’horreur terrifiante? Oui, oui et oui.<br><br>Par contre, avec tout le respect du monde, voici ce que je n’accepte pas : les furries, le contenu NSFW (à l’exception des monstres et humanoïdes nus) et tout ce qui n’est pas lié à l’horreur. Merci!",
+    "sp1": "<b>Demande</b>Remplissez le formulaire ci-dessous avec votre idée, vos références et votre date limite.",
+    "sp2": "<b>Prix et dépôt</b>Je vous réponds avec un prix et un échéancier. Un dépôt de 50 % réserve votre place.",
+    "sp3": "<b>Croquis</b>Étape facultative, mais qui peut être utile : demandez-la dans la case de description. Vous approuvez le croquis. Les changements sont les bienvenus à cette étape.",
+    "sp4": "<b>Livraison</b>Je termine l’œuvre. Une fois le solde payé, vous recevez le fichier en pleine résolution. À noter : mes œuvres numériques sont des fichiers JPEG.",
+    "tm1": "<h4>Avec plaisir</h4><ul><li>Monstres et créatures</li><li>Horreur et gore</li><li>Fan art</li><li>Personnages originaux</li><li>Pages de BD</li></ul>",
+    "tm2": "<h4>Bon à savoir</h4><ul><li>Usage commercial : prix sur demande</li><li>Je publierai fort probablement l’œuvre terminée</li><li>Paiement : Interac</li></ul>",
+    "f_h": "Demander une commande",
+    "f1": "Nom",
+    "f2": "Courriel",
+    "f3": "Type",
+    "f4": "Nombre de personnages",
+    "f5": "Décrivez votre idée",
+    "f6": "Références (liens)",
+    "f7": "Usage",
+    "o1": "Personnel",
+    "o2": "Commercial (couverture de livre, produits dérivés, jeu…)",
+    "f8": "Date limite (facultatif)",
+    "f9": "Budget (facultatif)",
+    "f_send": "Envoyer ma demande",
+    "f_pay": "Payer mon dépôt",
+    "f_note": "En cliquant sur « Envoyer », votre application de courriel s’ouvre avec tout déjà rempli. Vous préférez Instagram? Écrivez-moi à @acadian.artist.",
+    "c1": "Écrivez-moi sur Gmail, Instagram ou Facebook pour toute question!",
+    "c2": "Voyez plus de mes œuvres sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a>",
+    "foot": "© 2026, ELOI BOURQUE ART. Tous droits réservés."
+  }
+}
