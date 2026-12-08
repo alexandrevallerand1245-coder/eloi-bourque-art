@@ -7,7 +7,7 @@ const REPO = "alexandrevallerand1245-coder/eloi-bourque-art";
 const BRANCH = "main";
 // Same salted fingerprint as in index.html (the password itself is never stored)
 const ADMIN = { salt: "f622b3ba747e7e7a56689c81f2654263", h: "6c71a65b07b00d5a38fcfee6646e72c82ba52e3afcf20f9ef941c9ab1c9c9513" };
-const SAFE_PATH = /^(img|img\/t|videos)\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|mp4|webm|mov)$/;
+const SAFE_PATH = /^(img|img\/t|videos)\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png|mp4|webm|mov)$/;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
