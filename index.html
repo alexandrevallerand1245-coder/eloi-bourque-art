@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
-<style>html.js:not(.ready) main{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ELOI BOURQUE’S ART</title>
 <meta name="description" content="Horror, fantasy and sci-fi illustration and comic pages by Eloi Bourque. Contact: eloibourque@gmail.com">
@@ -265,6 +264,38 @@ html:not(.js) .menu,html:not(.js) .lang,html:not(.js) .chips{display:none}
   .door:hover img,.tile:hover img,.tier:hover figure img{transform:none}
   .tile::after{display:none}
 }
+/* ===== Admin interface ===== */
+#adm{font:16px/1.45 var(--serif);color:var(--bone)}
+.adm-ov{position:fixed;inset:0;z-index:300;background:rgba(5,3,3,.82);display:flex;align-items:center;justify-content:center;padding:1rem}
+.adm-box{width:min(100%,430px);max-height:90vh;overflow:auto;background:var(--soot);border:1px solid var(--blood);box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--ash),0 20px 60px rgba(0,0,0,.7);padding:1.4rem 1.4rem 1.2rem}
+.adm-box h3{font:700 1.6rem/1.1 var(--goth);margin:0 0 .4rem}
+.adm-box p{margin:.2rem 0 .9rem;color:#bdb199;font-size:.95rem}
+.adm-box label{display:block;font:.85rem var(--sc);letter-spacing:.1em;color:var(--dim);margin:.7rem 0 .25rem}
+.adm-box input,.adm-box textarea{width:100%;font:16px var(--serif);color:var(--bone);background:var(--ink);border:1px solid var(--ash);padding:.55rem .7rem;border-radius:0}
+.adm-box input:focus,.adm-box textarea:focus{outline:none;border-color:var(--blood)}
+.adm-box .err{color:var(--wet);min-height:1.3em;margin:.6rem 0 0;font-size:.92rem}
+.adm-box .row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+.adm-btn{font:.9rem var(--sc);letter-spacing:.1em;color:var(--bone);background:none;border:1px solid var(--ash);padding:.55rem 1rem;cursor:pointer;min-height:40px}
+.adm-btn:hover{border-color:var(--dim)}
+.adm-btn.go{background:var(--blood);border-color:var(--blood)}.adm-btn.go:hover{background:var(--wet);border-color:var(--wet)}
+.adm-btn:disabled{opacity:.5;cursor:wait}
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(11,9,8,.97);border-top:1px solid var(--blood);box-shadow:0 -10px 30px rgba(0,0,0,.6)}
+.adm-bar b{font:700 1.15rem var(--goth);color:var(--wet)}
+.adm-bar .hint{flex:1;min-width:180px;font-size:.88rem;color:var(--dim)}
+.adm-bar .dirty{color:var(--bone)}
+body.admin{padding-bottom:5.5rem}
+body.admin .adm-ed{outline:1px dashed rgba(208,42,34,.55);outline-offset:3px;cursor:text}
+body.admin .adm-ed:hover{outline-color:var(--wet)}
+body.admin .adm-ed:focus{outline:2px solid var(--wet);background:rgba(163,28,26,.08)}
+.adm-tools{position:absolute;z-index:5;top:.35rem;right:.35rem;display:flex;flex-wrap:wrap;gap:.25rem;justify-content:flex-end;max-width:calc(100% - .7rem)}
+.adm-tools [role=button]{display:grid;place-items:center;min-width:32px;height:32px;padding:0 .35rem;font:600 .85rem/1 var(--serif);color:var(--bone);background:rgba(11,9,8,.88);border:1px solid var(--ash);cursor:pointer;user-select:none}
+.adm-tools [role=button]:hover{border-color:var(--wet);color:#fff}
+.adm-tools [data-a=del]:hover{background:var(--blood)}
+.adm-add{display:flex;align-items:center;justify-content:center;width:100%;min-height:120px;margin:0 0 1.2rem;break-inside:avoid;font:1rem var(--sc);letter-spacing:.1em;color:var(--bone);background:rgba(163,28,26,.08);border:1px dashed var(--blood);cursor:pointer}
+.adm-add:hover{background:rgba(163,28,26,.18)}
+.pages .adm-add,.vids .adm-add{margin:0;min-height:100%}
+body.admin #cstatus{cursor:pointer;outline:1px dashed rgba(208,42,34,.55);outline-offset:3px}
+.adm-toast{position:fixed;left:50%;bottom:5.5rem;translate:-50% 0;z-index:320;max-width:min(92vw,520px);background:var(--soot);border:1px solid var(--blood);padding:.7rem 1rem;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -398,36 +429,15 @@ html:not(.js) .menu,html:not(.js) .lang,html:not(.js) .chips{display:none}
 <button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button><div class="cap"></div>
 </div>
 
+<script type="application/json" id="site-data">{"v":1,"admin":{"salt":"f622b3ba747e7e7a56689c81f2654263","h":"6c71a65b07b00d5a38fcfee6646e72c82ba52e3afcf20f9ef941c9ab1c9c9513"},"text":{"en":{"foot":"© 2026, ELOI BOURQUE’S ART. All rights reserved."},"fr":{}},"img":{},"open":true,"deposit":"","art":[["img/art-01.jpg","Novis Sòma","Other works"],["img/art-02.jpg","The Cultists","Other works"],["img/art-03.jpg","Siamese Twin Abomination","Other works"],["img/art-04.jpg","Give us a hand","Other works"],["img/art-05.jpg","Gurgle","Other works"],["img/art-06.jpg","Ministopheles","Other works"],["img/art-07.jpg","Retina of Madness","Other works"],["img/art-08.jpg","Swamp Mother","Other works"],["img/art-09.jpg","Uninvited","Other works"],["img/art-10.jpg","Dryad","Other works"],["img/art-11.jpg","Sven","Other works"],["img/art-12.jpg","Cursed Genie","Other works"],["img/art-13.jpg","Like a carrot on a stick","Other works"],["img/art-14.jpg","Hangin' Around","Other works"],["img/art-15.jpg","The [REDACTED] Ritual","Other works"],["img/art-16.jpg","Not so abandoned after all…","Other works","notitle"]],"s1":["2025/11/img_2538-1-1.jpg","2025/11/img_2539.jpg","2025/11/img_2540.jpg","2025/11/img_2541.jpg","2025/11/img_2542.jpg","2025/11/img_2543.jpg","2025/11/img_2544.jpg","2025/11/img_2545.jpg"],"s2":["2025/11/img_2591-4.jpg","2025/11/img_2592-2.jpg","2025/11/img_2593.jpg","2025/11/img_2594.jpg","2025/11/img_2595.jpg","2025/11/img_2596.jpg","2025/11/img_2597.jpg","2025/11/img_2598.jpg","2025/11/img_2599.jpg"],"videos":[{"title":"Novis Sòma","type":"file","src":"videos/process-03.mp4","poster":"img/art-01.jpg","vertical":true,"ratio":"358/464"},{"title":"The Cultists","type":"file","src":"videos/process-04.mp4","poster":"img/art-02.jpg","vertical":true,"ratio":"358/464"},{"title":"Siamese Twin Abomination","type":"file","src":"videos/process-02.mp4","poster":"img/art-03.jpg","vertical":true,"ratio":"358/464"},{"title":"Give us a hand","type":"file","src":"videos/process-05.mp4","poster":"img/art-04.jpg","vertical":true,"ratio":"358/464"},{"title":"Gurgle","type":"file","src":"videos/process-01.mp4","poster":"img/art-05.jpg","vertical":true,"ratio":"358/464"},{"title":"Ministopheles","type":"file","src":"videos/process-06.mp4","poster":"img/art-06.jpg","vertical":true,"ratio":"358/464"},{"title":"Retina of Madness","type":"file","src":"videos/process-07.mp4","poster":"img/art-07.jpg","vertical":true,"ratio":"358/464"},{"title":"Swamp Mother","type":"file","src":"videos/process-08.mp4","poster":"img/art-08.jpg","vertical":true,"ratio":"358/464"},{"title":"Uninvited","type":"file","src":"videos/process-09.mp4","poster":"img/art-09.jpg","vertical":true,"ratio":"358/464"},{"title":"Dryad","type":"file","src":"videos/process-10.mp4","poster":"img/art-10.jpg","vertical":true,"ratio":"358/464"},{"title":"Sven","type":"file","src":"videos/process-12.mp4","poster":"img/art-11.jpg","vertical":true,"ratio":"358/464"},{"title":"Cursed Genie","type":"file","src":"videos/process-13.mp4","poster":"img/art-12.jpg","vertical":true,"ratio":"358/464"},{"title":"Like a carrot on a stick","type":"file","src":"videos/process-14.mp4","poster":"img/art-13.jpg","vertical":true,"ratio":"358/464"},{"title":"Hangin' Around","type":"file","src":"videos/process-11.mp4","poster":"img/art-14.jpg","vertical":true,"ratio":"358/464"},{"title":"The [REDACTED] Ritual","type":"file","src":"videos/process-15.mp4","poster":"img/art-15.jpg","vertical":true,"ratio":"358/464"},{"title":"Not so abandoned after all…","type":"file","src":"videos/process-16.mp4","poster":"img/art-16.jpg","vertical":true,"ratio":"360/466"}],"tiers":[["Sketch","Croquis","","A clean pencil or ink sketch. Also great for a quick portrait or a concept.","Un croquis net au crayon ou à l’encre. Idéal aussi pour un portrait rapide ou un concept.","img/tier-sketch.jpg"],["Inked illustration","Illustration encrée","","A finished black-and-white inked piece. Background is optional.","Une œuvre encrée en noir et blanc. L’arrière-plan est facultatif.","img/tier-inked.jpg"],["Full color","Pleine couleur","","A fully inked and colored illustration with an optional background. Ideal for covers, posters, album covers/vinyls, etc.","Une illustration entièrement encrée et colorée, avec un arrière-plan facultatif. Idéale pour couvertures, affiches, pochettes d’album ou de vinyle, etc.","img/tier-color.jpg"],["Comic page","Page de BD","","A complete interior page: layout, panels, inks and colors. The story can come from your script.","Une page intérieure complète : mise en page, cases, encrage et couleurs. L’histoire peut venir de votre scénario.","2025/11/img_2539.jpg"]]}</script>
 <script>
-// Loads the site's content (edited with Pages CMS) before starting the page
-(function(){
-  function toSite(c){
-    const clean=o=>{const r={};for(const k in o||{})if(String(o[k]||"").trim())r[k]=o[k];return r};
-    const im=c.images||{};
-    return {
-      text:{en:clean(c.text_en),fr:clean(c.text_fr)},
-      img:{door1:im.home_portfolio,door2:im.home_comics,door3:im.home_commissions,about:im.about},
-      open:c.commissions_open!==false, deposit:c.deposit_link||"",
-      art:(c.artworks||[]).filter(a=>a&&a.image).map(a=>[a.image,a.title||"","Other works"].concat(a.hide_hover_title?["notitle"]:[])),
-      s1:(c.story1_pages||[]).filter(Boolean), s2:(c.story2_pages||[]).filter(Boolean),
-      videos:(c.videos||[]).filter(v=>v&&v.video).map(v=>({title:v.title||"",title_fr:v.title_fr||undefined,type:"file",src:"videos/"+String(v.video).split("/").pop(),poster:v.cover||"",vertical:v.vertical!==false,ratio:v.ratio||""})),
-      tiers:(c.commission_tiers||[]).map(t=>[t.title_en||"",t.title_fr||t.title_en||"",t.price||"",t.description_en||"",t.description_fr||t.description_en||"",t.image||""])
-    };
-  }
-  function start(){const m=document.getElementById("main-js");const s=document.createElement("script");s.textContent=m.textContent;document.body.append(s);document.documentElement.classList.add("ready")}
-  fetch("content/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{window.SITE_DATA=toSite(c);start()})
-    .catch(()=>{document.querySelector("main").insertAdjacentHTML("afterbegin","<p style='text-align:center;padding:3rem 1rem'>The site couldn’t load. Please refresh the page.</p>")});
-})();
-</script>
-<script type="text/plain" id="main-js">
 const B="https://eloibourque.wordpress.com/wp-content/uploads/";
 // All images are bundled with this page in the img/ folder.
 // Grids use light thumbnails (img/t/); the viewer opens the full-size image.
-const THUMBS=new Set(["art-01.jpg", "art-02.jpg", "art-03.jpg", "art-04.jpg", "art-05.jpg", "art-06.jpg", "art-07.jpg", "art-08.jpg", "art-09.jpg", "art-10.jpg", "art-11.jpg", "art-12.jpg", "art-13.jpg", "art-14.jpg", "art-15.jpg", "art-16.jpg", "home-comics.jpg", "home-portfolio.jpg", "img_2538-1-1.jpg", "img_2539.jpg", "img_2540.jpg", "img_2541.jpg", "img_2542.jpg", "img_2543.jpg", "img_2544.jpg", "img_2545.jpg", "img_2591-4.jpg", "img_2592-2.jpg", "img_2593.jpg", "img_2594.jpg", "img_2595.jpg", "img_2596.jpg", "img_2597.jpg", "img_2598.jpg", "img_2599.jpg", "img_2741.jpg", "tier-color.jpg", "tier-inked.jpg", "tier-sketch.jpg"]);
-// Images: /img/name.jpg (light version in img/t/ when it exists), videos: /videos/name.mp4
-const T=(s,w)=>{s=String(s||"");if(/^https:/.test(s))return s;const n=s.split("/").pop();if(s.indexOf("/videos/")===0||s.indexOf("videos/")===0)return "videos/"+n;return (w&&THUMBS.has(n)?"img/t/":"img/")+n};
+const ADM_PREV={};
+const T=(s,w)=>{s=String(s||"");const pv=ADM_PREV[(w?"t:":"f:")+s];if(pv)return pv;if(s.indexOf("/_blob/")===0){const p=s.split("|");return w&&p[1]?p[1]:p[0]}return (w?"img/t/":"img/")+s.split("/").pop()};
 // ===== Site content (edited from the admin interface) =====
-const SITE=window.SITE_DATA;
+const SITE=JSON.parse(document.getElementById("site-data").textContent);
 ["text","img"].forEach(k=>SITE[k]=SITE[k]||{});SITE.text.en=SITE.text.en||{};SITE.text.fr=SITE.text.fr||{};
 // Only simple formatting is kept in edited text
 function clean(html){
@@ -498,7 +508,7 @@ function playVid(v){
     f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=t;vframe.append(f);
     vcap.innerHTML="";vcap.append(t+"  ·  ");const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+encodeURIComponent(v.id);a.target="_blank";a.rel="noopener";a.textContent=tr("Open on YouTube","Ouvrir sur YouTube");vcap.append(a);
   }else{
-    const vd=document.createElement("video");vd.src=v.src;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
+    const vd=document.createElement("video");vd.src=ADM_PREV["f:"+v.src]||v.src;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
   }
   vb.classList.add("on");document.body.style.overflow="hidden";$(".x",vb).focus();
 }
@@ -591,12 +601,220 @@ function applyLang(){
   $("#menu").lastChild.textContent=tr("Menu","Menu");
   $(".x",lb).setAttribute("aria-label",tr("Close","Fermer"));$(".p",lb).setAttribute("aria-label",tr("Previous","Précédente"));$(".n",lb).setAttribute("aria-label",tr("Next","Suivante"));
   draw();drawStories();drawVids();drawTiers();route();
+  if(typeof admDecorate==="function")admDecorate();
 }
 langBtn.onclick=()=>{LANG=LANG==="fr"?"en":"fr";try{localStorage.setItem("lang",LANG)}catch(e){}fnote.classList.remove("ok");applyLang()};
-addEventListener("hashchange",route);applyLang();
+// ===== Admin interface =====
+// Hidden access: click 5 times quickly on the © line at the bottom of any page (or Ctrl/Cmd + Shift + E).
+// The username/password is checked here and again by the server (worker.js), which saves the changes to GitHub.
+let ADMIN=false,ADM_DIRTY=false,ADM_CRED=null,ADM_FILES=[];
+const admRoot=document.createElement("div");admRoot.id="adm";document.body.append(admRoot);
+async function admApi(path,body,headers){
+  let r;try{r=await fetch(path,{method:"POST",headers:Object.assign({"x-admin-user":encodeURIComponent(ADM_CRED.u),"x-admin-pass":encodeURIComponent(ADM_CRED.p)},headers||{}),body})}
+  catch(e){throw new Error(at("No connection. Check your internet and try again.","Pas de connexion. Vérifie ton internet et réessaie."))}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){
+    const m={login:at("Wrong username or password.","Nom d'utilisateur ou mot de passe incorrect."),
+      token:at("The site isn't linked to GitHub yet (GITHUB_TOKEN is missing in Cloudflare).","Le site n'est pas encore relié à GitHub (GITHUB_TOKEN manque dans Cloudflare)."),
+      size:at("This file is too large.","Ce fichier est trop lourd.")}[d.error];
+    throw new Error(m||(d.detail?at("Server error: ","Erreur du serveur : ")+d.detail:at("The admin server isn't reachable here (error ","Le serveur admin n'est pas joignable ici (erreur ")+r.status+")."));
+  }
+  return d;
+}
+async function admPut(path,blob){const d=await admApi("/api/blob",blob,{"x-path":path});ADM_FILES.push({path,sha:d.sha})}
+const admNewName=ext=>"up-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)+"."+ext;
+function admEl(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==="text")e.textContent=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}e.append(...kids.filter(Boolean));return e}
+const at=(en,fr)=>LANG==="fr"?fr:en;
 
-// Hidden admin button: click 5 times quickly on the © line at the bottom of any page
-{let clicks=[];document.querySelector("footer").addEventListener("click",()=>{const n=Date.now();clicks=clicks.filter(t=>n-t<2500);clicks.push(n);if(clicks.length>=5){clicks=[];Object.assign(document.createElement("a"),{href:"https://app.pagescms.org",target:"_blank",rel:"noopener"}).click()}})}
+// ---- small dialogs (browser pop-ups are blocked on this page)
+function admDialog({title,text,fields=[],ok,cancel,validate}){
+  return new Promise(res=>{
+    const ov=admEl("div",{class:"adm-ov"}),box=admEl("div",{class:"adm-box",role:"dialog","aria-modal":"true"});
+    const err=admEl("p",{class:"err","aria-live":"polite"});
+    box.append(admEl("h3",{text:title}));if(text)box.append(admEl("p",{text}));
+    const inputs={};
+    fields.forEach(f=>{const id="admf-"+f.k;box.append(admEl("label",{for:id,text:f.label}));
+      const inp=f.type==="textarea"?admEl("textarea",{id,rows:"3"}):admEl("input",{id,type:f.type||"text",autocomplete:f.ac||"off"});
+      inp.value=f.value||"";inputs[f.k]=inp;box.append(inp)});
+    const done=v=>{ov.remove();removeEventListener("keydown",onKey,true);res(v)};
+    const go=async()=>{const vals={};for(const k in inputs)vals[k]=inputs[k].value;
+      if(validate){okB.disabled=true;const m=await validate(vals);okB.disabled=false;if(m){err.textContent=m;return}}done(fields.length?vals:true)};
+    const okB=admEl("button",{class:"adm-btn go",type:"button",onclick:go,text:ok||"OK"});
+    const row=admEl("div",{class:"row"});if(cancel!==false)row.append(admEl("button",{class:"adm-btn",type:"button",onclick:()=>done(null),text:cancel||at("Cancel","Annuler")}));row.append(okB);
+    box.append(err,row);ov.append(box);admRoot.append(ov);
+    const onKey=e=>{if(e.key==="Escape"&&cancel!==false){e.stopPropagation();done(null)}if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();go()}};
+    addEventListener("keydown",onKey,true);
+    (Object.values(inputs)[0]||okB).focus();
+  });
+}
+const admInfo=(title,text)=>admDialog({title,text,cancel:false,ok:"OK"});
+const admConfirm=(title,text,ok)=>admDialog({title,text,ok:ok||at("Yes","Oui")});
+let admToastT;
+function admToast(msg,ms){let t=admRoot.querySelector(".adm-toast");if(!t){t=admEl("div",{class:"adm-toast",role:"status"});admRoot.append(t)}t.textContent=msg;clearTimeout(admToastT);if(ms!==0)admToastT=setTimeout(()=>t.remove(),ms||3500)}
+
+// ---- password (stored only as a salted fingerprint)
+async function admHash(u,p,salt){const d=new TextEncoder().encode(salt+"|"+u.trim().toLowerCase()+"|"+p);const h=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+
+// ---- hidden trigger
+let admClicks=[];
+document.querySelector("footer").addEventListener("click",()=>{if(ADMIN)return;const n=Date.now();admClicks=admClicks.filter(t=>n-t<2500);admClicks.push(n);if(admClicks.length>=5){admClicks=[];admOpen()}});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();admOpen()}});
+
+async function admOpen(){
+  if(ADMIN||admRoot.querySelector(".adm-ov"))return;
+  const A=SITE.admin||{};
+  const ok=await admDialog({title:at("Admin","Admin"),fields:[{k:"u",label:at("Username","Nom d'utilisateur"),ac:"username"},{k:"p",label:at("Password","Mot de passe"),type:"password",ac:"current-password"}],
+    ok:at("Sign in","Connexion"),validate:async x=>{
+      if((await admHash(x.u,x.p,A.salt))!==A.h)return at("Wrong username or password.","Nom d'utilisateur ou mot de passe incorrect.");
+      ADM_CRED={u:x.u,p:x.p};
+      try{await admApi("/api/login")}catch(e){ADM_CRED=null;return e.message}
+      return "";
+    }});
+  if(!ok)return;
+  admEnter();
+}
+
+// ---- admin mode
+let admBar;
+function admEnter(){
+  ADMIN=true;document.body.classList.add("admin");
+  admBar=admEl("div",{class:"adm-bar"},admEl("b",{text:"Admin"}),admEl("span",{class:"hint"}),
+    admEl("button",{class:"adm-btn",type:"button",onclick:admQuit,text:at("Quit","Quitter")}),
+    admEl("button",{class:"adm-btn go",type:"button",onclick:()=>admSave(false),text:at("Save & publish","Enregistrer et publier")}));
+  admRoot.append(admBar);admHint();
+  i18nEls.forEach(el=>{if(el.closest("a[href],button,select,option,nav,.door,label"))return;
+    el.contentEditable="true";el.classList.add("adm-ed");el.spellcheck=true;
+    el.addEventListener("blur",admTextBlur);el.addEventListener("click",e=>{if(ADMIN&&e.target.closest("a"))e.preventDefault()})});
+  $("#cstatus").addEventListener("click",admToggleOpen);
+  admDecorate();
+  admToast(at("Click any outlined text to edit it. Use the small buttons on images to change them.","Clique sur un texte encadré pour le modifier. Utilise les petits boutons sur les images pour les changer."),6000);
+}
+function admHint(){if(!admBar)return;const h=admBar.querySelector(".hint");h.textContent=at("Editing the English version","Tu modifies la version française")+(ADM_DIRTY?at(" · unsaved changes"," · changements non enregistrés"):"");h.classList.toggle("dirty",ADM_DIRTY)}
+function admMark(){ADM_DIRTY=true;admHint()}
+function admTextBlur(e){const el=e.currentTarget,k=el.dataset.i18n,v=clean(el.innerHTML);const cur=k in SITE.text[LANG]?SITE.text[LANG][k]:null;
+  const base=LANG==="fr"?(FR[k]||el.dataset.en):el.dataset.en;
+  if(v!==(cur!==null?clean(cur):clean(base))){SITE.text[LANG][k]=v;admMark()}}
+async function admToggleOpen(){if(!ADMIN)return;SITE.open=SITE.open===false;admMark();drawTiers();admDecorate()}
+async function admQuit(){
+  if(ADM_DIRTY&&!await admConfirm(at("Quit without saving?","Quitter sans enregistrer?"),at("Your changes will be lost.","Tes changements seront perdus."),at("Quit","Quitter")))return;
+  location.reload();
+}
+addEventListener("beforeunload",e=>{if(ADMIN&&ADM_DIRTY){e.preventDefault();e.returnValue=""}});
+langBtn.addEventListener("click",()=>setTimeout(admHint));
+
+// ---- files
+function admPick(accept,multiple){return new Promise(res=>{const i=admEl("input",{type:"file",accept});if(multiple)i.multiple=true;i.style.display="none";i.onchange=()=>{res([...i.files]);i.remove()};admRoot.append(i);i.click()})}
+function admJpeg(bmp,maxW,maxH,q){const r=Math.min(1,maxW/bmp.width,maxH/bmp.height),c=document.createElement("canvas");c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);return new Promise(r2=>c.toBlob(r2,"image/jpeg",q))}
+async function admLoadBitmap(file){try{return await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}}
+async function admUploadImage(file){
+  const bmp=await admLoadBitmap(file);
+  const full=await admJpeg(bmp,1600,1600,.88),thumb=await admJpeg(bmp,700,1000,.8);
+  const n=admNewName("jpg");
+  await admPut("img/"+n,full);await admPut("img/t/"+n,thumb);
+  ADM_PREV["f:img/"+n]=URL.createObjectURL(full);ADM_PREV["t:img/"+n]=URL.createObjectURL(thumb);
+  return "img/"+n;
+}
+async function admUploadImages(files){const out=[];for(let i=0;i<files.length;i++){admToast(at("Uploading image ","Téléversement de l'image ")+(i+1)+" / "+files.length+"…",0);out.push(await admUploadImage(files[i]))}admToast(at("Done. Don't forget to save.","Terminé. N'oublie pas d'enregistrer."));return out}
+async function admUploadVideo(file){
+  if(file.size>20*1024*1024)throw new Error(at("This video is over 20 MB. Please export a smaller version.","Cette vidéo dépasse 20 Mo. Exporte une version plus légère."));
+  const meta=await new Promise(r=>{const v=document.createElement("video"),u=URL.createObjectURL(file);v.preload="metadata";v.muted=true;v.onloadedmetadata=()=>{r({w:v.videoWidth,h:v.videoHeight});URL.revokeObjectURL(u)};v.onerror=()=>r({w:0,h:0});v.src=u});
+  admToast(at("Uploading video…","Téléversement de la vidéo…"),0);
+  const ext=(/\.(mp4|webm|mov)$/i.exec(file.name)||[,"mp4"])[1].toLowerCase(),n=admNewName(ext);
+  await admPut("videos/"+n,file);ADM_PREV["f:videos/"+n]=URL.createObjectURL(file);
+  admToast(at("Done. Don't forget to save.","Terminé. N'oublie pas d'enregistrer."));
+  return {src:"videos/"+n,vertical:meta.h>meta.w,ratio:meta.w&&meta.h?meta.w+"/"+meta.h:""};
+}
+const admName=f=>f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+async function admTry(fn){try{await fn()}catch(e){admToast((e&&e.message)||at("Something went wrong.","Une erreur est survenue."),6000)}}
+
+// ---- buttons on images
+function admTools(host,actions){
+  host.querySelector(":scope > .adm-tools")?.remove();
+  const box=admEl("span",{class:"adm-tools"});
+  actions.forEach(([a,label,title,fn])=>{const b=admEl("span",{role:"button",tabindex:"0","data-a":a,title,"aria-label":title,text:label});
+    const run=e=>{e.preventDefault();e.stopPropagation();admTry(fn)};b.addEventListener("click",run);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")run(e)});box.append(b)});
+  if(getComputedStyle(host).position==="static")host.style.position="relative";
+  host.append(box);
+}
+const admMove=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return false;[arr[i],arr[j]]=[arr[j],arr[i]];return true};
+function admRefresh(){draw();drawStories();drawVids();drawTiers();admDecorate()}
+function admAddBtn(host,label,fn){host.querySelectorAll(":scope > .adm-add").forEach(x=>x.remove());const b=admEl("button",{class:"adm-add",type:"button",text:label});b.onclick=()=>admTry(fn);host.append(b)}
+
+function admDecorate(){
+  if(!ADMIN)return;
+  const L=(en,fr)=>at(en,fr);
+  // Portfolio
+  [...document.querySelectorAll("#grid .tile")].forEach((t,i)=>admTools(t,[
+    ["l","◀",L("Move earlier","Déplacer avant"),()=>{if(admMove(ART,i,-1)){admMark();admRefresh()}}],
+    ["r","▶",L("Move later","Déplacer après"),()=>{if(admMove(ART,i,1)){admMark();admRefresh()}}],
+    ["t","✎",L("Rename","Renommer"),async()=>{const v=await admDialog({title:L("Artwork title","Titre de l'œuvre"),fields:[{k:"t",label:L("Title","Titre"),value:ART[i][1]}],ok:"OK"});if(v&&v.t.trim()){ART[i][1]=v.t.trim();admMark();admRefresh()}}],
+    ["i","⇄",L("Replace image","Remplacer l'image"),async()=>{const f=await admPick("image/*");if(!f.length)return;const [p]=await admUploadImages(f);ART[i][0]=p;admMark();admRefresh()}],
+    ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this artwork?","Supprimer cette œuvre?"),"« "+ART[i][1]+" »",L("Delete","Supprimer"))){ART.splice(i,1);admMark();admRefresh()}}]]));
+  admAddBtn($("#grid"),L("+ Add artworks","+ Ajouter des œuvres"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;
+    let titles=f.map(admName);
+    if(f.length===1){const v=await admDialog({title:L("Artwork title","Titre de l'œuvre"),fields:[{k:"t",label:L("Title","Titre"),value:titles[0]}],ok:"OK"});if(!v)return;titles=[v.t.trim()||titles[0]]}
+    const ps=await admUploadImages(f);ps.forEach((p,k)=>ART.push([p,titles[k],"Other works"]));$("#aempty").hidden=true;admMark();admRefresh()});
+  // Comic pages
+  [["#s1",S1],["#s2",S2]].forEach(([sel,list])=>{
+    [...document.querySelectorAll(sel+" .tile")].forEach((t,i)=>admTools(t,[
+      ["l","◀",L("Move earlier","Déplacer avant"),()=>{if(admMove(list,i,-1)){admMark();admRefresh()}}],
+      ["r","▶",L("Move later","Déplacer après"),()=>{if(admMove(list,i,1)){admMark();admRefresh()}}],
+      ["i","⇄",L("Replace page","Remplacer la page"),async()=>{const f=await admPick("image/*");if(!f.length)return;const [p]=await admUploadImages(f);list[i]=p;admMark();admRefresh()}],
+      ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this page?","Supprimer cette page?"),L("Page ","Page ")+(i+1),L("Delete","Supprimer"))){list.splice(i,1);admMark();admRefresh()}}]]));
+    admAddBtn($(sel),L("+ Add pages","+ Ajouter des pages"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(p=>list.push(p));admMark();admRefresh()});
+  });
+  // Videos
+  [...document.querySelectorAll("#vids .vid")].forEach((t,i)=>admTools(t,[
+    ["l","◀",L("Move earlier","Déplacer avant"),()=>{if(admMove(VIDEOS,i,-1)){admMark();admRefresh()}}],
+    ["r","▶",L("Move later","Déplacer après"),()=>{if(admMove(VIDEOS,i,1)){admMark();admRefresh()}}],
+    ["t","✎",L("Rename","Renommer"),async()=>{const v=VIDEOS[i];const x=await admDialog({title:L("Video title","Titre de la vidéo"),fields:[{k:"t",label:L("Title (English)","Titre (anglais)"),value:v.title},{k:"f",label:L("Title (French, optional)","Titre (français, facultatif)"),value:v.title_fr||""}],ok:"OK"});
+      if(x&&x.t.trim()){v.title=x.t.trim();if(x.f.trim())v.title_fr=x.f.trim();else delete v.title_fr;admMark();admRefresh()}}],
+    ["c","🖼",L("Change cover image","Changer l'image de couverture"),async()=>{const f=await admPick("image/*");if(!f.length)return;const [p]=await admUploadImages(f);VIDEOS[i].poster=p;admMark();admRefresh()}],
+    ["v","⇄",L("Replace video","Remplacer la vidéo"),async()=>{const f=await admPick("video/*");if(!f.length)return;Object.assign(VIDEOS[i],await admUploadVideo(f[0]),{type:"file"});admMark();admRefresh()}],
+    ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this video?","Supprimer cette vidéo?"),"« "+VIDEOS[i].title+" »",L("Delete","Supprimer"))){VIDEOS.splice(i,1);admMark();admRefresh()}}]]));
+  admAddBtn($("#vids"),L("+ Add a video","+ Ajouter une vidéo"),async()=>{const f=await admPick("video/*");if(!f.length)return;
+    const v=await admDialog({title:L("Video title","Titre de la vidéo"),fields:[{k:"t",label:L("Title","Titre"),value:admName(f[0])}],ok:"OK"});if(!v)return;
+    const up=await admUploadVideo(f[0]);const item=Object.assign({title:v.t.trim()||admName(f[0]),type:"file"},up);
+    if(await admConfirm(L("Cover image","Image de couverture"),L("Add a cover image now? (Usually the finished artwork.)","Ajouter une image de couverture maintenant? (Habituellement l'œuvre finale.)"),L("Choose an image","Choisir une image"))){const p=await admPick("image/*");if(p.length)item.poster=(await admUploadImages(p))[0]}
+    VIDEOS.push(item);$("#vempty").hidden=true;admMark();admRefresh()});
+  // Commission tiers
+  [...document.querySelectorAll("#tiers .tier")].forEach((t,n)=>{
+    const tier=TIERS[n],fi=LANG==="fr"?1:0,di=LANG==="fr"?4:3;
+    [["h3",fi],["p",di]].forEach(([q,ix])=>{const e=t.querySelector(q);e.contentEditable="true";e.classList.add("adm-ed");e.addEventListener("click",ev=>ev.stopPropagation());
+      e.addEventListener("blur",()=>{const v=e.textContent.trim();if(v&&v!==tier[ix]){tier[ix]=v;admMark()}})});
+    admTools(t.querySelector("figure"),[
+      ["$","$",L("Price","Prix"),async()=>{const v=await admDialog({title:L("Price","Prix"),text:L("Leave empty to show “Price on quote”. Example: 80 $ CAD","Laisse vide pour afficher « Prix sur demande ». Exemple : 80 $ CAD"),fields:[{k:"p",label:L("Starting price","Prix de départ"),value:tier[2]}],ok:"OK"});if(v){tier[2]=v.p.trim();admMark();admRefresh()}}],
+      ["i","⇄",L("Replace image","Remplacer l'image"),async()=>{const f=await admPick("image/*");if(!f.length)return;tier[5]=(await admUploadImages(f))[0];admMark();admRefresh()}]]);
+  });
+  // Welcome buttons and About picture
+  document.querySelectorAll("img[data-img]").forEach(img=>{
+    const k=img.dataset.img,host=img.closest(".door")||img.closest("figure");if(!host)return;
+    const acts=[["i","⇄",L("Replace image","Remplacer l'image"),async()=>{const f=await admPick("image/*");if(!f.length)return;SITE.img[k]=(await admUploadImages(f))[0];img.src=T(SITE.img[k],1);admMark()}]];
+    const band=host.querySelector(".band[data-i18n]");
+    if(band)acts.unshift(["t","✎",L("Edit title","Modifier le titre"),async()=>{const v=await admDialog({title:L("Button title","Titre du bouton"),text:L("Use a line break to split it in two lines.","Fais un retour à la ligne pour le couper en deux lignes."),fields:[{k:"t",label:L("Title","Titre"),type:"textarea",value:band.innerHTML.replace(/<br\s*\/?>/gi,"\n")}],ok:"OK"});
+      if(v){const h=clean(v.t.trim().split("\n").map(x=>x.replace(/[<>&]/g,"")).join("<br>"));SITE.text[LANG][band.dataset.i18n]=h;band.innerHTML=h;admMark()}}]);
+    admTools(host,acts);
+  });
+}
+
+// ---- save: the server writes the new content to GitHub, then Cloudflare updates the site
+async function admSave(){
+  const btn=admBar&&admBar.querySelector(".go");
+  try{
+    document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+    if(btn)btn.disabled=true;
+    admToast(at("Publishing…","Publication…"),0);
+    await admApi("/api/save",JSON.stringify({site:SITE,files:ADM_FILES}),{"content-type":"application/json"});
+    ADM_FILES=[];ADM_DIRTY=false;admHint();
+    admToast(at("Published! Everyone will see your changes in about 1–2 minutes.","Publié! Tout le monde verra tes changements d'ici 1 à 2 minutes."),9000);
+  }catch(e){
+    ADM_DIRTY=true;admHint();
+    admToast(at("Couldn't publish: ","Publication impossible : ")+((e&&e.message)||""),9000);
+  }finally{if(btn)btn.disabled=false}
+}
+
+addEventListener("hashchange",route);applyLang();
 </script>
 <!-- Social icons: Font Awesome Free (CC BY 4.0), fontawesome.com -->
 </body>
