@@ -1,2 +1,6 @@
 .git
 .pages.yml
+.assetsignore
+worker.js
+wrangler.jsonc
+content
