@@ -1,0 +1,633 @@
+# Pages CMS configuration for Eloi Bourque's Art
+# Edit the site at https://app.pagescms.org (sign in with GitHub).
+media:
+  - name: images
+    label: Images
+    input: img
+    output: /img
+    categories: [image]
+    rename: safe
+  - name: videos
+    label: Videos
+    input: videos
+    output: /videos
+    categories: [video]
+    rename: safe
+
+content:
+  - name: site
+    label: Site content
+    type: file
+    path: content/site.json
+    fields:
+      - name: artworks
+        label: Art portfolio
+        description: Artworks in the order they appear. Upload images about 1600 px tall/wide.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: title
+            label: Title
+            type: string
+          - name: hide_hover_title
+            label: Hide the title when the mouse is over the image
+            type: boolean
+      - name: story1_pages
+        label: Comic pages – Story 1 (pages in order)
+        type: image
+        options:
+          media: images
+          multiple: true
+      - name: story2_pages
+        label: Comic pages – Story 2 (pages in order)
+        type: image
+        options:
+          media: images
+          multiple: true
+      - name: videos
+        label: Process videos
+        description: Videos must be MP4, under 20 MB.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title (English)
+            type: string
+          - name: title_fr
+            label: Title (French, optional)
+            type: string
+          - name: video
+            label: Video file
+            type: file
+            options:
+              media: videos
+          - name: cover
+            label: Cover image
+            type: image
+            options:
+              media: images
+          - name: vertical
+            label: Vertical video (filmed upright)
+            type: boolean
+            default: true
+          - name: ratio
+            label: Width/height (leave as is)
+            type: string
+            hidden: true
+      - name: commissions_open
+        label: Commissions open
+        type: boolean
+        default: true
+      - name: deposit_link
+        label: Deposit payment link (optional, must start with https://)
+        type: string
+      - name: commission_tiers
+        label: Commission formulas
+        type: object
+        list: true
+        fields:
+          - name: title_en
+            label: Title (English)
+            type: string
+          - name: title_fr
+            label: Title (French)
+            type: string
+          - name: price
+            label: Starting price (empty = “Price on quote”)
+            type: string
+          - name: description_en
+            label: Description (English)
+            type: text
+          - name: description_fr
+            label: Description (French)
+            type: text
+          - name: image
+            label: Image
+            type: image
+            options:
+              media: images
+      - name: images
+        label: Main images
+        type: object
+        fields:
+          - name: home_portfolio
+            label: Home – Art portfolio button
+            type: image
+            options:
+              media: images
+          - name: home_comics
+            label: Home – Comic pages button
+            type: image
+            options:
+              media: images
+          - name: home_commissions
+            label: Home – Commissions button
+            type: image
+            options:
+              media: images
+          - name: about
+            label: About – Picture
+            type: image
+            options:
+              media: images
+      - name: text_en
+        label: Texts – English
+        type: object
+        fields:
+          - name: nav1
+            label: "Menu – Welcome"
+            type: string
+          - name: nav2
+            label: "Menu – About me"
+            type: string
+          - name: nav3
+            label: "Menu – Art portfolio"
+            type: string
+          - name: nav4
+            label: "Menu – Comic pages"
+            type: string
+          - name: nav6
+            label: "Menu – Process videos"
+            type: string
+          - name: h_wel
+            label: "Home – Big title"
+            type: string
+          - name: sub
+            label: "Home – Subtitle"
+            type: string
+          - name: band1
+            label: "Home – Button 1 title"
+            type: string
+          - name: door1
+            label: "door1"
+            type: rich-text
+            options:
+              format: html
+          - name: band2
+            label: "Home – Button 2 title"
+            type: string
+          - name: door2
+            label: "door2"
+            type: rich-text
+            options:
+              format: html
+          - name: door3b
+            label: "Home – Button 3 title"
+            type: string
+          - name: door3
+            label: "door3"
+            type: rich-text
+            options:
+              format: html
+          - name: h_about
+            label: "About – Title"
+            type: string
+          - name: a1
+            label: "About – Paragraph 1"
+            type: rich-text
+            options:
+              format: html
+          - name: a2
+            label: "About – Paragraph 2"
+            type: rich-text
+            options:
+              format: html
+          - name: a3
+            label: "About – Paragraph 3"
+            type: rich-text
+            options:
+              format: html
+          - name: a4
+            label: "About – Paragraph 4"
+            type: rich-text
+            options:
+              format: html
+          - name: a5
+            label: "About – Paragraph 5"
+            type: rich-text
+            options:
+              format: html
+          - name: a6
+            label: "About – Paragraph 6"
+            type: rich-text
+            options:
+              format: html
+          - name: a7
+            label: "About – Paragraph 7"
+            type: rich-text
+            options:
+              format: html
+          - name: a8
+            label: "About – Paragraph 8"
+            type: rich-text
+            options:
+              format: html
+          - name: a9
+            label: "About – Paragraph 9"
+            type: rich-text
+            options:
+              format: html
+          - name: a10
+            label: "About – Paragraph 10"
+            type: rich-text
+            options:
+              format: html
+          - name: a11
+            label: "About – Paragraph 11"
+            type: rich-text
+            options:
+              format: html
+          - name: h_port
+            label: "Art portfolio – Title"
+            type: string
+          - name: l_port
+            label: "Art portfolio – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: pe_h
+            label: "Art portfolio – Empty message title"
+            type: string
+          - name: pe_p
+            label: "Art portfolio – Empty message text"
+            type: string
+          - name: h_com
+            label: "Comic pages – Title"
+            type: string
+          - name: l_com
+            label: "Comic pages – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: st1
+            label: "Comic pages – Story 1 label"
+            type: string
+          - name: st1t
+            label: "Comic pages – Story 1 title"
+            type: string
+          - name: st2
+            label: "Comic pages – Story 2 label"
+            type: string
+          - name: st2t
+            label: "Comic pages – Story 2 title"
+            type: string
+          - name: h_proc
+            label: "Process videos – Title"
+            type: string
+          - name: l_proc
+            label: "Process videos – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: v_h
+            label: "Process videos – Empty message title"
+            type: string
+          - name: v_p
+            label: "Process videos – Empty message text"
+            type: rich-text
+            options:
+              format: html
+          - name: l_cm
+            label: "Commissions – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: sp1
+            label: "Commissions – Step I"
+            type: rich-text
+            options:
+              format: html
+          - name: sp2
+            label: "Commissions – Step II"
+            type: rich-text
+            options:
+              format: html
+          - name: sp3
+            label: "Commissions – Step III"
+            type: rich-text
+            options:
+              format: html
+          - name: sp4
+            label: "Commissions – Step IV"
+            type: rich-text
+            options:
+              format: html
+          - name: tm1
+            label: "Commissions – Gladly drawn box"
+            type: rich-text
+            options:
+              format: html
+          - name: tm2
+            label: "Commissions – Good to know box"
+            type: rich-text
+            options:
+              format: html
+          - name: f_h
+            label: "Form – Title"
+            type: string
+          - name: f1
+            label: "Form – Name"
+            type: string
+          - name: f2
+            label: "Form – Email"
+            type: string
+          - name: f3
+            label: "Form – Type"
+            type: string
+          - name: f4
+            label: "Form – Number of characters"
+            type: string
+          - name: f5
+            label: "Form – Describe your idea"
+            type: string
+          - name: f6
+            label: "Form – References"
+            type: string
+          - name: f7
+            label: "Form – Use"
+            type: string
+          - name: o1
+            label: "Form – Use: personal"
+            type: string
+          - name: o2
+            label: "Form – Use: commercial"
+            type: string
+          - name: f8
+            label: "Form – Deadline"
+            type: string
+          - name: f9
+            label: "Form – Budget"
+            type: string
+          - name: f_send
+            label: "Form – Send button"
+            type: string
+          - name: f_pay
+            label: "Form – Deposit button"
+            type: string
+          - name: f_note
+            label: "Form – Note under button"
+            type: string
+          - name: c1
+            label: "Footer – Contact sentence"
+            type: string
+          - name: c2
+            label: "Footer – Instagram sentence"
+            type: rich-text
+            options:
+              format: html
+          - name: foot
+            label: "Footer – © line"
+            type: string
+      - name: text_fr
+        label: Texts – French
+        type: object
+        fields:
+          - name: nav1
+            label: "Menu – Welcome"
+            type: string
+          - name: nav2
+            label: "Menu – About me"
+            type: string
+          - name: nav3
+            label: "Menu – Art portfolio"
+            type: string
+          - name: nav4
+            label: "Menu – Comic pages"
+            type: string
+          - name: nav6
+            label: "Menu – Process videos"
+            type: string
+          - name: h_wel
+            label: "Home – Big title"
+            type: string
+          - name: sub
+            label: "Home – Subtitle"
+            type: string
+          - name: band1
+            label: "Home – Button 1 title"
+            type: string
+          - name: door1
+            label: "door1"
+            type: rich-text
+            options:
+              format: html
+          - name: band2
+            label: "Home – Button 2 title"
+            type: string
+          - name: door2
+            label: "door2"
+            type: rich-text
+            options:
+              format: html
+          - name: door3b
+            label: "Home – Button 3 title"
+            type: string
+          - name: door3
+            label: "door3"
+            type: rich-text
+            options:
+              format: html
+          - name: h_about
+            label: "About – Title"
+            type: string
+          - name: a1
+            label: "About – Paragraph 1"
+            type: rich-text
+            options:
+              format: html
+          - name: a2
+            label: "About – Paragraph 2"
+            type: rich-text
+            options:
+              format: html
+          - name: a3
+            label: "About – Paragraph 3"
+            type: rich-text
+            options:
+              format: html
+          - name: a4
+            label: "About – Paragraph 4"
+            type: rich-text
+            options:
+              format: html
+          - name: a5
+            label: "About – Paragraph 5"
+            type: rich-text
+            options:
+              format: html
+          - name: a6
+            label: "About – Paragraph 6"
+            type: rich-text
+            options:
+              format: html
+          - name: a7
+            label: "About – Paragraph 7"
+            type: rich-text
+            options:
+              format: html
+          - name: a8
+            label: "About – Paragraph 8"
+            type: rich-text
+            options:
+              format: html
+          - name: a9
+            label: "About – Paragraph 9"
+            type: rich-text
+            options:
+              format: html
+          - name: a10
+            label: "About – Paragraph 10"
+            type: rich-text
+            options:
+              format: html
+          - name: a11
+            label: "About – Paragraph 11"
+            type: rich-text
+            options:
+              format: html
+          - name: h_port
+            label: "Art portfolio – Title"
+            type: string
+          - name: l_port
+            label: "Art portfolio – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: pe_h
+            label: "Art portfolio – Empty message title"
+            type: string
+          - name: pe_p
+            label: "Art portfolio – Empty message text"
+            type: string
+          - name: h_com
+            label: "Comic pages – Title"
+            type: string
+          - name: l_com
+            label: "Comic pages – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: st1
+            label: "Comic pages – Story 1 label"
+            type: string
+          - name: st1t
+            label: "Comic pages – Story 1 title"
+            type: string
+          - name: st2
+            label: "Comic pages – Story 2 label"
+            type: string
+          - name: st2t
+            label: "Comic pages – Story 2 title"
+            type: string
+          - name: h_proc
+            label: "Process videos – Title"
+            type: string
+          - name: l_proc
+            label: "Process videos – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: v_h
+            label: "Process videos – Empty message title"
+            type: string
+          - name: v_p
+            label: "Process videos – Empty message text"
+            type: rich-text
+            options:
+              format: html
+          - name: l_cm
+            label: "Commissions – Introduction"
+            type: rich-text
+            options:
+              format: html
+          - name: sp1
+            label: "Commissions – Step I"
+            type: rich-text
+            options:
+              format: html
+          - name: sp2
+            label: "Commissions – Step II"
+            type: rich-text
+            options:
+              format: html
+          - name: sp3
+            label: "Commissions – Step III"
+            type: rich-text
+            options:
+              format: html
+          - name: sp4
+            label: "Commissions – Step IV"
+            type: rich-text
+            options:
+              format: html
+          - name: tm1
+            label: "Commissions – Gladly drawn box"
+            type: rich-text
+            options:
+              format: html
+          - name: tm2
+            label: "Commissions – Good to know box"
+            type: rich-text
+            options:
+              format: html
+          - name: f_h
+            label: "Form – Title"
+            type: string
+          - name: f1
+            label: "Form – Name"
+            type: string
+          - name: f2
+            label: "Form – Email"
+            type: string
+          - name: f3
+            label: "Form – Type"
+            type: string
+          - name: f4
+            label: "Form – Number of characters"
+            type: string
+          - name: f5
+            label: "Form – Describe your idea"
+            type: string
+          - name: f6
+            label: "Form – References"
+            type: string
+          - name: f7
+            label: "Form – Use"
+            type: string
+          - name: o1
+            label: "Form – Use: personal"
+            type: string
+          - name: o2
+            label: "Form – Use: commercial"
+            type: string
+          - name: f8
+            label: "Form – Deadline"
+            type: string
+          - name: f9
+            label: "Form – Budget"
+            type: string
+          - name: f_send
+            label: "Form – Send button"
+            type: string
+          - name: f_pay
+            label: "Form – Deposit button"
+            type: string
+          - name: f_note
+            label: "Form – Note under button"
+            type: string
+          - name: c1
+            label: "Footer – Contact sentence"
+            type: string
+          - name: c2
+            label: "Footer – Instagram sentence"
+            type: rich-text
+            options:
+              format: html
+          - name: foot
+            label: "Footer – © line"
+            type: string
