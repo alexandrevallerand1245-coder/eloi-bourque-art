@@ -298,13 +298,14 @@ async function handleApi(req, env, path, url) {
     catch (e) { return json({ brevo: true, error: String(e.message || e) }); }
   }
   if (path === "/api/news/test") {
-    const { site } = await req.json();
+    const { site, to } = await req.json();
     if (!env.BREVO_API_KEY) return json({ error: "brevo" }, 500);
+    const dest = isEmail(to) ? to : (site.email || "eloibourque@gmail.com");
     const arts = (site.art || []).filter(a => imgFile(a[0]));
     const art = (site.lastArt && arts.find(a => a[0] === site.lastArt.img)) || arts.slice(-1)[0];
     const items = cleanItems([{ k: "art", t: art ? art[1] : "", img: art ? art[0] : "" }]);
-    await announce(env, url.origin, site, items, "", site.email || "eloibourque@gmail.com");
-    return json({ ok: true, to: site.email || "eloibourque@gmail.com" });
+    await announce(env, url.origin, site, items, "", dest);
+    return json({ ok: true, to: dest });
   }
 
   if (path === "/api/login") {

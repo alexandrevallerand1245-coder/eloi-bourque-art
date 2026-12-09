@@ -1187,9 +1187,12 @@ function admNewsPanel(){
     const chk=admEl("label",{class:"adm-chk"}),cb=admEl("input",{type:"checkbox"});cb.checked=N.auto!==false;
     cb.onchange=()=>{N.auto=cb.checked;admMark()};chk.append(cb,document.createTextNode(at(" Automatically email subscribers when I add new artworks, comic pages or videos"," Envoyer automatiquement un courriel aux abonnés quand j'ajoute des œuvres, des pages de BD ou des vidéos")));
     b.append(admEl("p",{}),chk);
-    b.append(admSmall(at("✉ Send me a test email","✉ M'envoyer un courriel test"),"",async()=>{
+    b.append(admSmall(at("✉ Send a test email","✉ Envoyer un courriel test"),"",async()=>{
       if(!N.from){admToast(at("Enter the sender address first.","Entre d'abord l'adresse d'expédition."),5000);return}
-      admToast(at("Sending…","Envoi…"),0);const d=await admApi("/api/news/test",JSON.stringify({site:SITE}),{"content-type":"application/json"});
+      const v=await admDialog({title:at("Test email","Courriel test"),text:at("Send an example of the automatic email to this address:","Envoyer un exemple du courriel automatique à cette adresse :"),fields:[{k:"to",label:at("Email address","Adresse courriel"),type:"email",value:siteEmail()}],ok:at("Send","Envoyer"),
+        validate:x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.to.trim())?"":at("Enter a valid email address.","Entre une adresse courriel valide.")});
+      if(!v)return;
+      admToast(at("Sending…","Envoi…"),0);const d=await admApi("/api/news/test",JSON.stringify({site:SITE,to:v.to.trim()}),{"content-type":"application/json"});
       admToast(at("Test email sent to ","Courriel test envoyé à ")+d.to+".",7000)}));
     const det=admEl("details",{class:"adm-steps-box"});det.append(admEl("summary",{text:at("How to connect Brevo (free, once)","Comment brancher Brevo (gratuit, une seule fois)")}));
     const ol=admEl("ol",{class:"adm-steps"});
