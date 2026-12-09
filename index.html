@@ -117,7 +117,14 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;padding:2rem 1rem 3rem
 .lb .cap{position:absolute;bottom:.9rem;left:0;right:0;text-align:center;font:1rem var(--sc);letter-spacing:.15em;color:var(--dim)}
 .lb button{position:absolute;background:none;border:0;color:var(--bone);font:700 2.6rem var(--goth);cursor:pointer;padding:.5rem 1rem;transition:color .2s}
 .lb button:hover{color:var(--wet)}
-.lb .x{top:.4rem;right:.6rem}.lb .p{left:.3rem;top:50%;translate:0 -50%}.lb .n{right:.3rem;top:50%;translate:0 -50%}
+.lb .x{top:.4rem;right:.6rem}
+.lb .sh{top:.75rem;left:.6rem;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:rgba(0,0,0,.45)}
+.lb .sh svg{width:100%;height:100%;display:block}
+.lb .shm{position:absolute;top:3.8rem;left:.6rem;z-index:3;display:flex;flex-direction:column;min-width:11rem;background:var(--soot);border:1px solid var(--ash);border-top:2px solid var(--blood);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.lb .shm button,.lb .shm span{position:static;font:1rem var(--serif);color:var(--bone);text-align:left;padding:.65rem 1rem;border-bottom:1px solid var(--ash)}
+.lb .shm button:hover{background:rgba(163,28,26,.25);color:var(--bone)}
+.lb .shm[hidden]{display:none}
+.lb .p{left:.3rem;top:50%;translate:0 -50%}.lb .n{right:.3rem;top:50%;translate:0 -50%}
 /* Process videos */
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;margin-top:2.2rem}
 .vids:empty,.grid:empty{display:none}
@@ -505,7 +512,7 @@ body.admin .tiers .adm-add{min-height:100%;margin:0}
 <div class="vb" id="vb" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" aria-label="Close">✕</button><div class="frame"></div><div class="vcap"></div></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
-<button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button><div class="cap"></div>
+<button class="x" aria-label="Close">✕</button><button class="sh" aria-label="Share"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg></button><div class="shm" hidden></div><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button><div class="cap"></div>
 </div>
 
 <script type="application/json" id="site-data">{"v":1,"admin":{"salt":"f622b3ba747e7e7a56689c81f2654263","h":"6c71a65b07b00d5a38fcfee6646e72c82ba52e3afcf20f9ef941c9ab1c9c9513"},"text":{"en":{"foot":"© 2026, ELOI BOURQUE’S ART. All rights reserved.","sp2":"\u003cb>Quote &amp; deposit\u003c/b>I reply with a price and timeline. A 25% deposit books your spot.","nlh_h":"Don’t miss out on new stuff","nlh_p":"New art pieces, process videos and commission openings, straight to your inbox. No spam, unsubscribe anytime.","l_cm":"Thank you for considering working with me! When it comes down to commissions/contracts, communication is key. I am open to sketch, ink or color anything that is horror-related. Want me to draw you an original monster? Count me in. An already established character like Jason Voorhees or Frankenstein’s monster? You got it. Spongebob but with a horrifying twist to it? Yes, yes and yes.\u003cbr>\u003cbr>What I don’t accept, however — with the utmost respect — are the following things: Furry art; NSFW content (though naked monsters/humanoids without explicit intentions are an exception); Anything non-horror-related. Thank you!"},"fr":{}},"img":{},"open":true,"deposit":"","art":[["img/art-01.jpg","Novis Sòma","Other works"],["img/art-02.jpg","The Cultists","Other works"],["img/art-03.jpg","Siamese Twin Abomination","Other works"],["img/art-04.jpg","Give us a hand","Other works"],["img/art-05.jpg","Gurgle","Other works"],["img/art-06.jpg","Ministopheles","Other works"],["img/art-07.jpg","Retina of Madness","Other works"],["img/art-08.jpg","Swamp Mother","Other works"],["img/art-09.jpg","Uninvited","Other works"],["img/art-10.jpg","Dryad","Other works"],["img/art-11.jpg","Sven","Other works"],["img/art-12.jpg","Cursed Genie","Other works"],["img/art-13.jpg","Like a carrot on a stick","Other works"],["img/art-14.jpg","Hangin' Around","Other works"],["img/art-15.jpg","The [REDACTED] Ritual","Other works"],["img/art-16.jpg","Not so abandoned after all…","Other works","notitle"]],"s1":["2025/11/img_2538-1-1.jpg","2025/11/img_2539.jpg","2025/11/img_2540.jpg","2025/11/img_2541.jpg","2025/11/img_2542.jpg","2025/11/img_2543.jpg","2025/11/img_2544.jpg","2025/11/img_2545.jpg"],"s2":["2025/11/img_2591-4.jpg","2025/11/img_2592-2.jpg","2025/11/img_2593.jpg","2025/11/img_2594.jpg","2025/11/img_2595.jpg","2025/11/img_2596.jpg","2025/11/img_2597.jpg","2025/11/img_2598.jpg","2025/11/img_2599.jpg"],"videos":[{"title":"Novis Sòma","type":"file","src":"videos/up-mxfhhxyu-ll9fb.mp4","poster":"img/art-01.jpg","vertical":true,"ratio":"1080/1400"},{"title":"The Cultists","type":"file","src":"videos/up-mxfhqcpb-g0ovt.mp4","poster":"img/art-02.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Siamese Twin Abomination","type":"file","src":"videos/up-mxfhpq1r-n92lp.mp4","poster":"img/art-03.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Give us a hand","type":"file","src":"videos/up-mxfhiy7u-nj6yv.mp4","poster":"img/art-04.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Gurgle","type":"file","src":"videos/up-mxfhoexn-y8rh0.mp4","poster":"img/art-05.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Ministopheles","type":"file","src":"videos/up-mxfhi8ou-f3e9t.mp4","poster":"img/art-06.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Retina of Madness","type":"file","src":"videos/up-mxfhifxb-6z375.mp4","poster":"img/art-07.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Swamp Mother","type":"file","src":"videos/up-mxfhii9u-kj2wv.mp4","poster":"img/art-08.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Uninvited","type":"file","src":"videos/up-mxfhj5ea-apa26.mp4","poster":"img/art-09.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Dryad","type":"file","src":"videos/up-mxfho9kf-fm0ex.mp4","poster":"img/art-10.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Sven","type":"file","src":"videos/up-mxfhnmuv-6sznf.mp4","poster":"img/art-11.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Cursed Genie","type":"file","src":"videos/up-mxfhn8zr-l64sh.mp4","poster":"img/art-12.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Like a carrot on a stick","type":"file","src":"videos/up-mxfhmqom-1x167.mp4","poster":"img/art-13.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Hangin' Around","type":"file","src":"videos/up-mxfhl51k-4mxmo.mp4","poster":"img/art-14.jpg","vertical":true,"ratio":"1080/1400"},{"title":"The [REDACTED] Ritual","type":"file","src":"videos/up-mxfhkir4-i6xll.mp4","poster":"img/art-15.jpg","vertical":true,"ratio":"1080/1400"},{"title":"Not so abandoned after all…","type":"file","src":"videos/up-mxfhfo1e-9mp0q.mp4","poster":"img/art-16.jpg","vertical":true,"ratio":"1080/1400"}],"tiers":[["Sketch","Croquis","","A clean pencil or ink sketch. Also great for a quick portrait or a concept.","Un croquis net au crayon ou à l’encre. Idéal aussi pour un portrait rapide ou un concept.","img/tier-sketch.jpg"],["Inked illustration","Illustration encrée","","A finished black-and-white inked piece. Background is optional.","Une œuvre encrée en noir et blanc. L’arrière-plan est facultatif.","img/tier-inked.jpg"],["Full color","Pleine couleur","","A fully inked and colored illustration with an optional background. Ideal for covers, posters, album covers/vinyls, etc.","Une illustration entièrement encrée et colorée, avec un arrière-plan facultatif. Idéale pour couvertures, affiches, pochettes d’album ou de vinyle, etc.","img/tier-color.jpg"],["Comic page","Page de BD","","A complete interior page: layout, panels, inks and colors. The story can come from your script.","Une page intérieure complète : mise en page, cases, encrage et couleurs. L’histoire peut venir de votre scénario.","2025/11/img_2539.jpg"]],"pages":[],"newsletter":{"from":"infolettre@eloibourqueart.com","on":true}}</script>
@@ -566,7 +573,7 @@ const grid=$("#grid");
 let cur="All",vis=[];
 function draw(){
   grid.innerHTML="";$("#aempty").hidden=ART.length>0;vis=ART.filter(a=>cur==="All"||a[2]===cur);
-  vis.forEach((a,i)=>{const t=tile(vis.map(x=>x[0]),i,a[1],791);if(a[3]==="notitle")t.classList.add("notitle");t.onclick=()=>open(vis.map(x=>x[0]),vis.map(x=>x[1]),i);grid.append(t)});
+  vis.forEach((a,i)=>{const t=tile(vis.map(x=>x[0]),i,a[1],791);t.querySelector("img").alt=(plain(a[1])||tr("Artwork","Œuvre"))+tr(" – horror illustration by Eloi Bourque"," – illustration d’horreur par Eloi Bourque");if(a[3]==="notitle")t.classList.add("notitle");t.onclick=()=>open(vis.map(x=>x[0]),vis.map(x=>x[1]),i);grid.append(t)});
 }
 
 // Comic stories
@@ -1305,6 +1312,34 @@ async function admSave(){
 }
 
 addEventListener("hashchange",route);applyLang();
+
+// ===== One address per artwork (/art/name) and per section (/portfolio …), share button =====
+const slugify=s=>plain(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+function artSlugs(){const used={},out=[];ART.forEach((a,i)=>{const n=String(a[0]||"").split("/").pop();if(!/^[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(n))return;let sl=slugify(a[1])||"artwork-"+(i+1);if(used[sl])sl+="-"+(++used[sl]);else used[sl]=1;out.push({slug:sl,p:a[0],i})});return out}
+function shareTarget(){
+  const c=set[idx]||{},hit=artSlugs().find(x=>x.p===c.p);
+  if(hit)return {url:location.origin+"/art/"+hit.slug,title:plain(c.t),img:location.origin+"/"+T(c.p)};
+  const v=document.body.dataset.view||"";return {url:location.origin+(["portfolio","comics","process","commissions","about"].includes(v)?"/"+v:"/"),title:plain(c.t||"Eloi Bourque’s Art"),img:c.p?location.origin+"/"+T(c.p):""};
+}
+const shm=$(".shm",lb);
+$(".sh",lb).onclick=async e=>{
+  e.stopPropagation();const s=shareTarget(),text=s.title+tr(" – art by Eloi Bourque"," – œuvre d’Eloi Bourque");
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:text,url:s.url});return}catch(err){if(err&&err.name==="AbortError")return}}
+  if(!shm.hidden){shm.hidden=true;return}
+  const enc=encodeURIComponent;shm.innerHTML="";
+  const item=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=ev=>{ev.stopPropagation();fn();};shm.append(b)};
+  item(tr("Copy link","Copier le lien"),async()=>{try{await navigator.clipboard.writeText(s.url);shm.innerHTML='<span>'+tr("Link copied ✓","Lien copié ✓")+'</span>';setTimeout(()=>shm.hidden=true,1400)}catch(x){prompt(tr("Copy this link:","Copie ce lien :"),s.url)}});
+  item("Pinterest",()=>window.open("https://www.pinterest.com/pin/create/button/?url="+enc(s.url)+"&media="+enc(s.img)+"&description="+enc(text),"_blank","noopener"));
+  item("Facebook",()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+enc(s.url),"_blank","noopener"));
+  item("X / Twitter",()=>window.open("https://twitter.com/intent/tweet?url="+enc(s.url)+"&text="+enc(text),"_blank","noopener"));
+  shm.hidden=false;
+};
+lb.addEventListener("click",()=>{shm.hidden=true});
+// Opening a section or artwork address (from Google or a shared link)
+(function(){const S=window.__START;if(!S||!S.v)return;
+  if(!location.hash){history.replaceState(null,"","/#"+S.v);route();}
+  if(S.art){const hit=artSlugs().find(x=>x.slug===S.art);if(hit){cur="All";draw();open(ART.map(a=>a[0]),ART.map(a=>a[1]),hit.i)}}
+})();
 </script>
 <!-- Social icons: Font Awesome Free (CC BY 4.0), fontawesome.com -->
 </body>
