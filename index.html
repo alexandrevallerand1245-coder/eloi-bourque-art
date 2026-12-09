@@ -297,7 +297,7 @@ body.admin .adm-ed:focus{outline:2px solid var(--wet);background:rgba(163,28,26,
 body.admin #cstatus{cursor:pointer;outline:1px dashed rgba(208,42,34,.55);outline-offset:3px}
 .adm-toast{position:fixed;left:50%;bottom:5.5rem;translate:-50% 0;z-index:320;max-width:min(92vw,520px);background:var(--soot);border:1px solid var(--blood);padding:.7rem 1rem;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .nlhome{max-width:760px;margin:clamp(2.5rem,6vw,4rem) auto 0;padding:clamp(1.4rem,4vw,2.2rem) clamp(1.1rem,4vw,2.4rem);text-align:center;border:1px solid var(--ash);border-top:3px solid var(--blood);background:linear-gradient(180deg,rgba(163,28,26,.14),rgba(0,0,0,.25))}
-.nlhome .nlk{font:.85rem var(--sc);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--wet);margin:0 0 .4rem}
+.nlhome .nlk{display:inline-block;max-width:none;margin:0 auto .9rem;padding:.35rem 1rem .35rem 1.35rem;font:1.05rem var(--sc);letter-spacing:.35em;text-transform:uppercase;color:#fff;background:var(--blood);box-shadow:0 0 18px rgba(208,42,34,.35)}
 .nlhome h2{font:clamp(1.5rem,3.6vw,2.1rem) var(--sc);letter-spacing:.06em;color:var(--bone);margin:0 0 .5rem}
 .nlhome p{color:var(--dim);margin:0 auto;max-width:34rem}
 body[data-view="welcome"] #nl{display:none}
@@ -772,7 +772,7 @@ function nlPopOpen(){
   p.hidden=false;document.body.classList.add("popopen");setTimeout(()=>p.querySelector("input[type=email]")?.focus({preventScroll:true}),50);
   return true;
 }
-(function(){let spent=0;const t=setInterval(()=>{if(document.visibilityState==="visible")spent++;if(spent>=30){if(nlPopOpen()!==false)clearInterval(t);else spent=25}},1000)})();
+(function(){let spent=0;const t=setInterval(()=>{if(document.visibilityState==="visible")spent++;const wait=Math.max(3,Math.min(120,Number(SITE.newsletter&&SITE.newsletter.delay)||8));if(spent>=wait){if(nlPopOpen()!==false)clearInterval(t);else spent=wait-3}},1000)})();
 function drawClosed(){
   const closed=!COMMISSIONS_OPEN();
   $("#closedbox").hidden=!closed;
@@ -1239,6 +1239,9 @@ function admNewsPanel(){
     field("adm-nfrom",at("Sender address (must be verified in Brevo)","Adresse d'expédition (doit être vérifiée dans Brevo)"),"from","infolettre@eloibourqueart.com","email");
     field("adm-nname",at("Sender name","Nom de l'expéditeur"),"name","Eloi Bourque’s Art");
     field("adm-naddr",at("Mailing address shown at the bottom of emails (required by Canada's anti-spam law)","Adresse postale affichée au bas des courriels (exigée par la loi canadienne anti-pourriel)"),"address","Québec, QC, Canada");
+    b.append(admEl("label",{for:"adm-ndelay",text:at("Newsletter popup: seconds on the site before it appears","Fenêtre d'infolettre : secondes sur le site avant qu'elle apparaisse")}));
+    const dl=admEl("input",{id:"adm-ndelay",type:"number",min:"3",max:"120",step:"1"});dl.value=N.delay||8;
+    dl.oninput=()=>{const v=Math.round(Number(dl.value));if(v>=3&&v<=120){N.delay=v;admMark()}};b.append(dl);
     const chk=admEl("label",{class:"adm-chk"}),cb=admEl("input",{type:"checkbox"});cb.checked=N.auto!==false;
     cb.onchange=()=>{N.auto=cb.checked;admMark()};chk.append(cb,document.createTextNode(at(" Automatically email subscribers when I add new artworks, comic pages or videos"," Envoyer automatiquement un courriel aux abonnés quand j'ajoute des œuvres, des pages de BD ou des vidéos")));
     b.append(admEl("p",{}),chk);
