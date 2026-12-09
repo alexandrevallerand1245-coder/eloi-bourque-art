@@ -54,9 +54,15 @@ async function handleApi(req, env, path) {
   if (path === "/api/blob") {
     const p = req.headers.get("x-path") || "";
     if (!SAFE_PATH.test(p)) return json({ error: "path" }, 400);
-    const buf = await req.arrayBuffer();
-    if (buf.byteLength > 24 * 1024 * 1024) return json({ error: "size" }, 413);
-    const b = await gh(env, "/git/blobs", { method: "POST", body: JSON.stringify({ content: toBase64(buf), encoding: "base64" }) });
+    const len = Number(req.headers.get("content-length") || 0);
+    if (!len || len > 34 * 1024 * 1024) return json({ error: "size" }, 413);
+    // The browser already sent {"encoding":"base64","content":"..."}: pass it straight to GitHub (no heavy work here)
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/git/blobs", {
+      method: "POST", body: req.body,
+      headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "user-agent": "eloi-bourque-art-admin", "x-github-api-version": "2022-11-28", "content-type": "application/json", "content-length": String(len) },
+    });
+    if (!r.ok) { const t = await r.text(); throw new Error("GitHub " + r.status + ": " + t.slice(0, 200)); }
+    const b = await r.json();
     return json({ path: p, sha: b.sha });
   }
 
