@@ -306,10 +306,12 @@ body.admin #cstatus{cursor:pointer;outline:1px dashed rgba(208,42,34,.55);outlin
 .nlf input{flex:1 1 14rem;min-width:0;font:1rem var(--serif);color:var(--bone);background:var(--ink);border:1px solid var(--ash);padding:.6rem .75rem;border-radius:0}
 .nlf input:focus{outline:none;border-color:var(--blood)}
 .nlf .nlmsg{flex:1 1 100%;margin:.2rem 0 0;color:var(--bone);min-height:1em}
+.nlhp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 .nlhint{font:.85rem var(--serif);color:var(--wet);margin:.4rem 0 0}
 .adm-state{font:1rem var(--sc);letter-spacing:.08em;padding:.5rem .7rem;border:1px solid var(--ash)}
 .adm-state.on{color:#7fd18b;border-color:#2f6b3a}.adm-state.off{color:var(--wet);border-color:var(--blood)}
 .adm-steps{margin:.6rem 0 1rem 1.2rem;padding:0;line-height:1.5}
+.adm-steps-box{margin-top:1rem;border-top:1px solid var(--ash);padding-top:.6rem}.adm-steps-box summary{cursor:pointer;font:1rem var(--sc);letter-spacing:.06em}
 .adm-box .err{color:var(--wet);min-height:1em}
 .adm-box.wide{width:min(100%,680px)}
 .adm-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--ash)}
@@ -691,19 +693,20 @@ $("#mainnav").addEventListener("click",e=>{if(e.target.closest("a")){hdr.classLi
 
 
 // ===== Newsletter (signup form of a free service like MailerLite) and closed commissions =====
-const nlOn=()=>!!(SITE.newsletter&&SITE.newsletter.action&&SITE.newsletter.on!==false);
+const nlOn=()=>!!(SITE.newsletter&&SITE.newsletter.from&&SITE.newsletter.on!==false);
 function nlForm(){
   const f=document.createElement("form");f.className="nlf";f.noValidate=true;
-  f.innerHTML='<input type="email" required autocomplete="email"><button type="submit" class="btn"></button><p class="nlmsg" aria-live="polite"></p>';
+  f.innerHTML='<input type="email" required autocomplete="email"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="nlhp"><button type="submit" class="btn"></button><p class="nlmsg" aria-live="polite"></p>';
   const inp=f.querySelector("input"),btn=f.querySelector("button"),msg=f.querySelector(".nlmsg");
   inp.placeholder=tr("your@email.com","ton@courriel.com");inp.setAttribute("aria-label",tr("Email address","Adresse courriel"));btn.textContent=tr("Subscribe","M’abonner");
   f.onsubmit=async e=>{e.preventDefault();
     if(typeof ADMIN!=="undefined"&&ADMIN){msg.textContent=tr("(Admin mode: signup is disabled here.)","(Mode admin : l’inscription est désactivée ici.)");return}
     if(!nlOn())return;
     const v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent=tr("Please enter a valid email address.","Entre une adresse courriel valide.");inp.focus();return}
-    const N=SITE.newsletter,fd=new FormData();for(const k in N.extra||{})fd.append(k,N.extra[k]);fd.append(N.email||"email",v);
     btn.disabled=true;
-    try{await fetch(N.action,{method:"POST",mode:"no-cors",body:fd});inp.hidden=true;btn.hidden=true;msg.textContent=tr("Thanks! Check your inbox (and spam folder) to confirm your subscription.","Merci! Vérifie ta boîte courriel (et tes pourriels) pour confirmer ton inscription.")}
+    try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:v,lang:LANG,hp:f.querySelector(".nlhp").value})});
+      if(r.ok){inp.hidden=true;btn.hidden=true;msg.textContent=tr("Almost done! We just sent a confirmation email to "+v+". Click the link inside to confirm (check your spam folder too).","Presque terminé! Un courriel de confirmation vient d’être envoyé à "+v+". Clique sur le lien qu’il contient pour confirmer (vérifie aussi tes pourriels).")}
+      else msg.textContent=r.status===429?tr("Too many attempts. Please try again later.","Trop d’essais. Réessaie plus tard."):tr("Oops, that didn't work. Please try again later.","Oups, ça n’a pas fonctionné. Réessaie plus tard.")}
     catch(err){msg.textContent=tr("Oops, that didn't work. Please try again later.","Oups, ça n’a pas fonctionné. Réessaie plus tard.")}
     finally{btn.disabled=false}};
   return f;
@@ -740,7 +743,7 @@ langBtn.onclick=()=>{LANG=LANG==="fr"?"en":"fr";try{localStorage.setItem("lang",
 // ===== Admin interface =====
 // Hidden access: click 5 times quickly on the © line at the bottom of any page (or Ctrl/Cmd + Shift + E).
 // The username/password is checked here and again by the server (worker.js), which saves the changes to GitHub.
-let ADMIN=false,ADM_DIRTY=false,ADM_CRED=null,ADM_FILES=[];
+let ADMIN=false,ADM_DIRTY=false,ADM_CRED=null,ADM_FILES=[],ADM_NEW=[];
 const admRoot=document.createElement("div");admRoot.id="adm";document.body.append(admRoot);
 async function admApi(path,body,headers){
   let r;try{r=await fetch(path,{method:"POST",headers:Object.assign({"x-admin-user":encodeURIComponent(ADM_CRED.u),"x-admin-pass":encodeURIComponent(ADM_CRED.p)},headers||{}),body})}
@@ -938,7 +941,7 @@ function admDecorate(){
   admAddBtn($("#grid"),L("+ Add artworks","+ Ajouter des œuvres"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;
     let titles=f.map(admName);
     if(f.length===1){const v=await admDialog({title:L("Artwork title","Titre de l'œuvre"),fields:[{k:"t",label:L("Title","Titre"),value:titles[0]}],ok:"OK"});if(!v)return;titles=[v.t.trim()||titles[0]]}
-    const ps=await admUploadImages(f);ps.forEach((p,k)=>ART.push([p,titles[k],"Other works"]));$("#aempty").hidden=true;admMark();admRefresh()});
+    const ps=await admUploadImages(f);ps.forEach((p,k)=>{ART.push([p,titles[k],"Other works"]);ADM_NEW.push({k:"art",img:p});SITE.lastArt={img:p}});$("#aempty").hidden=true;admMark();admRefresh()});
   // Comic pages
   [["#s1",S1],["#s2",S2]].forEach(([sel,list])=>{
     [...document.querySelectorAll(sel+" .tile")].forEach((t,i)=>admTools(t,[
@@ -946,7 +949,7 @@ function admDecorate(){
       ["r","▶",L("Move later","Déplacer après"),()=>{if(admMove(list,i,1)){admMark();admRefresh()}}],
       ["i","⇄",L("Replace page","Remplacer la page"),async()=>{const f=await admPick("image/*");if(!f.length)return;const [p]=await admUploadImages(f);list[i]=p;admMark();admRefresh()}],
       ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this page?","Supprimer cette page?"),L("Page ","Page ")+(i+1),L("Delete","Supprimer"))){list.splice(i,1);admMark();admRefresh()}}]]));
-    admAddBtn($(sel),L("+ Add pages","+ Ajouter des pages"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(p=>list.push(p));admMark();admRefresh()});
+    admAddBtn($(sel),L("+ Add pages","+ Ajouter des pages"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(p=>{list.push(p);ADM_NEW.push({k:"comic",img:p})});admMark();admRefresh()});
   });
   // Videos
   [...document.querySelectorAll("#vids .vid")].forEach((t,i)=>admTools(t,[
@@ -961,7 +964,7 @@ function admDecorate(){
     const v=await admDialog({title:L("Video title","Titre de la vidéo"),fields:[{k:"t",label:L("Title","Titre"),value:admName(f[0])}],ok:"OK"});if(!v)return;
     const up=await admUploadVideo(f[0]);const item=Object.assign({title:v.t.trim()||admName(f[0]),type:"file"},up);
     if(await admConfirm(L("Cover image","Image de couverture"),L("Add a cover image now? (Usually the finished artwork.)","Ajouter une image de couverture maintenant? (Habituellement l'œuvre finale.)"),L("Choose an image","Choisir une image"))){const p=await admPick("image/*");if(p.length)item.poster=(await admUploadImages(p))[0]}
-    VIDEOS.push(item);$("#vempty").hidden=true;admMark();admRefresh()});
+    VIDEOS.push(item);ADM_NEW.push({k:"video",src:item.src});$("#vempty").hidden=true;admMark();admRefresh()});
   // Commission tiers
   [...document.querySelectorAll("#tiers .tier")].forEach((t,n)=>{
     const tier=TIERS[n],fi=LANG==="fr"?1:0,di=LANG==="fr"?4:3;
@@ -1146,7 +1149,7 @@ function admDecorate2(){
       ["t","✎",L("Caption","Légende"),async()=>{const v=await admDialog({title:L("Image caption","Légende de l'image"),text:L("Shown when hovering and in the viewer. Can be left empty.","Affichée au survol et dans la visionneuse. Peut rester vide."),fields:[{k:"t",label:L("Caption","Légende"),value:p.imgs[i][1]||""}],ok:"OK"});if(v){p.imgs[i][1]=v.t.trim();admMark();admRefresh()}}],
       ["i","⇄",L("Replace image","Remplacer l'image"),async()=>{const f=await admPick("image/*");if(!f.length)return;p.imgs[i][0]=(await admUploadImages(f))[0];admMark();admRefresh()}],
       ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this image?","Supprimer cette image?"),"",L("Delete","Supprimer"))){p.imgs.splice(i,1);admMark();admRefresh()}}]]));
-    admAddBtn(g,L("+ Add images","+ Ajouter des images"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(x=>p.imgs.push([x,""]));admMark();admRefresh()});
+    admAddBtn(g,L("+ Add images","+ Ajouter des images"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(x=>{p.imgs.push([x,""]);ADM_NEW.push({k:"page",img:x,page:p.id})});admMark();admRefresh()});
   });
 }
 
@@ -1162,40 +1165,54 @@ function admCommPanel(){
     b.append(admEl("p",{text:at("When closed, visitors see a message at the top of the Commissions page (click it on the page to change it) and can subscribe to the newsletter to know when you reopen. The price cards stay visible.","Quand c'est fermé, les visiteurs voient un message en haut de la page Commissions (clique dessus sur la page pour le modifier) et peuvent s'abonner à l'infolettre pour savoir quand tu rouvres. Les cartes de prix restent visibles.")}));
   });
 }
-function admParseForm(code){
-  code=String(code||"").trim();if(!code)return null;
-  if(/^https:\/\/\S+$/.test(code)){const ml=/mailerlite/i.test(code);return {action:code,email:ml?"fields[email]":"email",extra:ml?{"ml-submit":"1",anticsrf:"true"}:{}}}
-  const doc=new DOMParser().parseFromString(code,"text/html"),f=doc.querySelector("form[action]");if(!f)return null;
-  const action=f.getAttribute("action")||"";if(!/^https:\/\//.test(action))return null;
-  const em=f.querySelector('input[type=email][name],input[name*="email" i]');if(!em)return null;
-  const extra={};f.querySelectorAll("input[type=hidden][name]").forEach(i=>{extra[i.name]=i.value});
-  if(/mailerlite/i.test(action)){extra["ml-submit"]=extra["ml-submit"]||"1";extra.anticsrf=extra.anticsrf||"true"}
-  return {action,email:em.getAttribute("name"),extra};
-}
 function admNewsPanel(){
   admPanel(at("Newsletter","Infolettre"),(b,render)=>{
-    const N=SITE.newsletter;
-    if(N&&N.action){
-      let host="";try{host=new URL(N.action).hostname}catch(e){}
-      const on=N.on!==false;
-      b.append(admEl("p",{class:"adm-state "+(on?"on":"off"),text:(on?at("Newsletter ENABLED ✓ ","Infolettre ACTIVÉE ✓ "):at("Newsletter DISABLED: the signup form is hidden from visitors ","Infolettre DÉSACTIVÉE : le formulaire est caché aux visiteurs "))+"("+host+")"}));
-      b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:on?at("Disable the newsletter","Désactiver l'infolettre"):at("Enable the newsletter","Activer l'infolettre"),onclick:()=>{N.on=!on;admMark();drawNews();render();admToast(at("Don't forget to save.","N'oublie pas d'enregistrer."))}}));
-      b.append(admEl("p",{text:at("Subscribers and emails are managed in your newsletter account (for example MailerLite). The form appears at the bottom of every page, and on the Commissions page when commissions are closed. Disabling only hides the form: your subscribers stay in your account.","Les abonnés et les courriels se gèrent dans ton compte d'infolettre (par exemple MailerLite). Le formulaire apparaît en bas de chaque page, et sur la page Commissions quand elles sont fermées. Désactiver cache seulement le formulaire : tes abonnés restent dans ton compte.")}));
-      b.append(admSmall(at("Disconnect","Débrancher"),"",async()=>{if(await admConfirm(at("Disconnect the newsletter?","Débrancher l'infolettre?"),at("The signup form will disappear from the site. Your subscribers stay in your newsletter account.","Le formulaire disparaîtra du site. Tes abonnés restent dans ton compte d'infolettre."),at("Disconnect","Débrancher"))){delete SITE.newsletter;admMark();drawNews();render()}},"del"));
-      return;
-    }
-    b.append(admEl("p",{class:"adm-state off",text:at("Not connected yet.","Pas encore branchée.")}));
+    const N=SITE.newsletter=SITE.newsletter||{};delete N.action;delete N.email;delete N.extra;
+    const st=admEl("p",{class:"adm-state",text:at("Checking the connection…","Vérification de la connexion…")});b.append(st);
+    admApi("/api/news/status","{}",{"content-type":"application/json"}).then(d=>{
+      if(!d.brevo){st.className="adm-state off";st.textContent=at("Brevo is not connected yet (BREVO_API_KEY is missing in Cloudflare). Follow the steps below.","Brevo n'est pas encore branché (BREVO_API_KEY manque dans Cloudflare). Suis les étapes ci-dessous.")}
+      else if(d.error){st.className="adm-state off";st.textContent="Brevo : "+d.error}
+      else{st.className="adm-state on";st.textContent=at("Brevo connected ✓ · ","Brevo branché ✓ · ")+d.subscribers+at(" subscriber(s)"," abonné(s)")}
+    }).catch(e=>{st.className="adm-state off";st.textContent=e.message});
+    const on=N.on!==false&&!!N.from;
+    b.append(admEl("p",{text:on?at("The newsletter is ENABLED: the signup form is visible on the site.","L'infolettre est ACTIVÉE : le formulaire d'inscription est visible sur le site."):at("The newsletter is DISABLED: the signup form is hidden and subscribers receive no emails. They can still unsubscribe with the link in past emails.","L'infolettre est DÉSACTIVÉE : le formulaire d'inscription est caché et les abonnés ne reçoivent aucun courriel. Ils peuvent quand même se désabonner avec le lien de leurs anciens courriels.")}));
+    b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:on?at("Disable the newsletter","Désactiver l'infolettre"):at("Enable the newsletter","Activer l'infolettre"),onclick:()=>{
+      if(!on&&!N.from){admToast(at("First enter the sender address below.","Entre d'abord l'adresse d'expédition ci-dessous."),5000);b.querySelector("#adm-nfrom")?.focus();return}
+      N.on=!on;admMark();drawNews();render();admToast(at("Don't forget to save.","N'oublie pas d'enregistrer."))}}));
+    const field=(id,label,key,ph,type)=>{b.append(admEl("label",{for:id,text:label}));const i=admEl("input",{id,type:type||"text",placeholder:ph||""});i.value=N[key]||"";
+      i.oninput=()=>{const v=i.value.trim();if(v)N[key]=v;else delete N[key];admMark();drawNews()};b.append(i)};
+    field("adm-nfrom",at("Sender address (must be verified in Brevo)","Adresse d'expédition (doit être vérifiée dans Brevo)"),"from","infolettre@eloibourque.com","email");
+    field("adm-nname",at("Sender name","Nom de l'expéditeur"),"name","Eloi Bourque’s Art");
+    field("adm-naddr",at("Mailing address shown at the bottom of emails (required by Canada's anti-spam law)","Adresse postale affichée au bas des courriels (exigée par la loi canadienne anti-pourriel)"),"address","Québec, QC, Canada");
+    const chk=admEl("label",{class:"adm-chk"}),cb=admEl("input",{type:"checkbox"});cb.checked=N.auto!==false;
+    cb.onchange=()=>{N.auto=cb.checked;admMark()};chk.append(cb,document.createTextNode(at(" Automatically email subscribers when I add new artworks, comic pages or videos"," Envoyer automatiquement un courriel aux abonnés quand j'ajoute des œuvres, des pages de BD ou des vidéos")));
+    b.append(admEl("p",{}),chk);
+    b.append(admSmall(at("✉ Send me a test email","✉ M'envoyer un courriel test"),"",async()=>{
+      if(!N.from){admToast(at("Enter the sender address first.","Entre d'abord l'adresse d'expédition."),5000);return}
+      admToast(at("Sending…","Envoi…"),0);const d=await admApi("/api/news/test",JSON.stringify({site:SITE}),{"content-type":"application/json"});
+      admToast(at("Test email sent to ","Courriel test envoyé à ")+d.to+".",7000)}));
+    const det=admEl("details",{class:"adm-steps-box"});det.append(admEl("summary",{text:at("How to connect Brevo (free, once)","Comment brancher Brevo (gratuit, une seule fois)")}));
     const ol=admEl("ol",{class:"adm-steps"});
-    [at("Create a free account at mailerlite.com.","Crée un compte gratuit sur mailerlite.com."),
-     at("In MailerLite: Forms → Embedded forms → Create a form with just an email field. Turn on “double opt-in” (recommended: people confirm by email).","Dans MailerLite : Forms → Embedded forms → crée un formulaire avec seulement un champ courriel. Active le « double opt-in » (recommandé : les gens confirment par courriel)."),
-     at("Open the form's “Embed form” tab, copy the HTML code and paste it below.","Ouvre l'onglet « Embed form » du formulaire, copie le code HTML et colle-le ci-dessous.")].forEach(t=>ol.append(admEl("li",{text:t})));
-    b.append(ol,admEl("label",{for:"adm-nlcode",text:at("Form code (or form address)","Code du formulaire (ou adresse du formulaire)")}));
-    const ta=admEl("textarea",{id:"adm-nlcode",rows:"5",placeholder:'<form action="https://assets.mailerlite.com/jsonp/…/subscribe" …>'});b.append(ta);
-    const err=admEl("p",{class:"err",text:""});b.append(err);
-    b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:at("Connect","Brancher"),onclick:()=>{const r=admParseForm(ta.value);
-      if(!r){err.textContent=at("I couldn't find a signup form in this code. Copy the full HTML code of the embedded form.","Je ne trouve pas de formulaire d'inscription dans ce code. Copie tout le code HTML du formulaire intégré.");return}
-      SITE.newsletter=Object.assign(r,{on:true});admMark();drawNews();render();admToast(at("Newsletter connected. Don't forget to save.","Infolettre branchée. N'oublie pas d'enregistrer."),6000)}}));
+    [at("Create a free account at brevo.com.","Crée un compte gratuit sur brevo.com."),
+     at("In Brevo: Settings → Senders, domains & dedicated IPs → Domains → add eloibourque.com and authenticate it (Brevo can do it automatically with Cloudflare, or add the DNS records it gives you in Cloudflare → eloibourque.com → DNS).","Dans Brevo : Paramètres → Expéditeurs, domaines et IP dédiées → Domaines → ajoute eloibourque.com et authentifie-le (Brevo peut le faire automatiquement avec Cloudflare, sinon ajoute les enregistrements DNS qu'il te donne dans Cloudflare → eloibourque.com → DNS)."),
+     at("Senders → add the sender infolettre@eloibourque.com, named “Eloi Bourque’s Art”.","Expéditeurs → ajoute l'expéditeur infolettre@eloibourque.com, nommé « Eloi Bourque’s Art »."),
+     at("SMTP & API → API keys → generate a key and copy it.","SMTP et API → Clés API → génère une clé et copie-la."),
+     at("Cloudflare → project “art” → Settings → Variables and secrets → Add → type Secret, name BREVO_API_KEY, paste the key → Deploy.","Cloudflare → projet « art » → Settings → Variables and secrets → Add → type Secret, nom BREVO_API_KEY, colle la clé → Deploy."),
+     at("Here: enter the sender address and your mailing address, enable the newsletter, send yourself a test, then click “Save & publish”.","Ici : entre l'adresse d'expédition et ton adresse postale, active l'infolettre, envoie-toi un test, puis clique sur « Enregistrer et publier ».")].forEach(t=>ol.append(admEl("li",{text:t})));
+    det.append(ol);b.append(det);
   });
+}
+
+// new artworks / videos added since the last save (for the automatic newsletter)
+function admAnnounceList(){
+  const out=[];
+  for(const x of ADM_NEW){
+    if(x.k==="video"){const v=VIDEOS.find(v=>v.src===x.src);if(v)out.push({k:"video",t:plain(v.title||""),img:v.poster||""});continue}
+    if(x.k==="art"){const a=ART.find(a=>a[0]===x.img);if(a)out.push({k:"art",t:plain(a[1]||""),img:x.img});continue}
+    if(x.k==="comic"){if(S1.includes(x.img)||S2.includes(x.img))out.push({k:"comic",t:"",img:x.img});continue}
+    if(x.k==="page"){const pg=SITE.pages.find(p=>p.id===x.page);if(pg&&pg.imgs.some(i=>i[0]===x.img))out.push({k:"page",t:plain(L2(pg.title)),img:x.img,page:pg.id})}
+  }
+  return out;
 }
 
 // ---- save: the server writes the new content to GitHub, then Cloudflare updates the site
@@ -1205,9 +1222,13 @@ async function admSave(){
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
     if(btn)btn.disabled=true;
     admToast(at("Publishing…","Publication…"),0);
-    await admApi("/api/save",JSON.stringify({site:SITE,files:ADM_FILES}),{"content-type":"application/json"});
-    ADM_FILES=[];ADM_DIRTY=false;admHint();
-    admToast(at("Published! Everyone will see your changes in about 1–2 minutes.","Publié! Tout le monde verra tes changements d'ici 1 à 2 minutes."),9000);
+    const announce=(SITE.newsletter&&SITE.newsletter.auto!==false&&nlOn())?admAnnounceList():[];
+    const d=await admApi("/api/save",JSON.stringify({site:SITE,files:ADM_FILES,announce}),{"content-type":"application/json"});
+    ADM_FILES=[];ADM_NEW=[];ADM_DIRTY=false;admHint();
+    let m=at("Published! Everyone will see your changes in about 1–2 minutes.","Publié! Tout le monde verra tes changements d'ici 1 à 2 minutes.");
+    if(d&&d.sent)m+=at(" Newsletter sent to "+d.sent+" subscriber(s)."," Infolettre envoyée à "+d.sent+" abonné(s).");
+    if(d&&d.newsError)m+=at(" (The newsletter could not be sent: "," (L'infolettre n'a pas pu être envoyée : ")+d.newsError+")";
+    admToast(m,10000);
   }catch(e){
     ADM_DIRTY=true;admHint();
     admToast(at("Couldn't publish: ","Publication impossible : ")+((e&&e.message)||""),9000);
