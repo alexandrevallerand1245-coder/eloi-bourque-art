@@ -522,7 +522,7 @@ function playVid(v){
     f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=t;vframe.append(f);
     vcap.innerHTML="";vcap.append(t+"  ·  ");const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+encodeURIComponent(v.id);a.target="_blank";a.rel="noopener";a.textContent=tr("Open on YouTube","Ouvrir sur YouTube");vcap.append(a);
   }else{
-    const vd=document.createElement("video");vd.src=ADM_PREV["f:"+v.src]||v.src;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
+    const vd=document.createElement("video");vd.preload="auto";vd.src=ADM_PREV["f:"+v.src]||v.src;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
   }
   vb.classList.add("on");document.body.style.overflow="hidden";$(".x",vb).focus();
 }
@@ -821,7 +821,7 @@ async function admConvertVideo(file,meta){
   try{
     await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error(at("This video can't be read by this browser.","Cette vidéo ne peut pas être lue par ce navigateur.")))});
     const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(v,0,0,W,H);
-    const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];
+    const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:5e6}),chunks=[];
     rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const stopped=new Promise(res=>rec.onstop=res),ended=new Promise(res=>v.onended=res);
     let raf,alive=true;const paint=()=>{if(!alive)return;x.drawImage(v,0,0,W,H);raf=requestAnimationFrame(paint)};
@@ -840,7 +840,9 @@ async function admUploadVideo(file){
   if(!meta.ok)throw new Error(at("This video format can't be read by this browser. Try opening the admin in Safari or Chrome, or export the video as MP4.","Ce format de vidéo ne peut pas être lu par ce navigateur. Essaie l'admin dans Safari ou Chrome, ou exporte la vidéo en MP4."));
   let blob=file,ext=(/\.(mp4|webm)$/i.exec(file.name)||[,""])[1].toLowerCase(),w=meta.w,h=meta.h;
   admToast(at("Checking the video…","Vérification de la vidéo…"),0);
-  const convert=!ext||/quicktime/i.test(file.type)||Math.min(w,h)>1440||await admIsHevc(file);
+  // Very heavy videos (over ~7 Mb/s) are also made lighter, so they start fast for visitors (still 1080p)
+  const heavy=isFinite(meta.d)&&meta.d>0&&file.size*8/meta.d>7e6;
+  const convert=!ext||/quicktime/i.test(file.type)||Math.min(w,h)>1440||heavy||await admIsHevc(file);
   if(convert){const c=await admConvertVideo(file,meta);blob=c.blob;ext=c.ext;w=c.w;h=c.h}
   const n=admNewName(ext);let src;
   if(blob.size<=ADM_PIECE){admToast(at("Sending the video…","Envoi de la vidéo…"),0);await admPut("videos/"+n,blob);src="videos/"+n}
