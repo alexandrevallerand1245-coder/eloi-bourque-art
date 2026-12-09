@@ -199,6 +199,7 @@ function pageMsg(lang, origin, head, text) {
   return new Response('<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(head) + " · Eloi Bourque’s Art</title></head>" +
     '<body style="margin:0;background:' + C.bg + ';color:' + C.text + ';font-family:Georgia,serif;text-align:center;padding:12vh 20px">' +
     '<img src="/mail/header.png" alt="Eloi Bourque’s Art" style="max-width:420px;width:90%;height:auto"><h1 style="font-weight:normal;letter-spacing:2px">' + esc(head) + '</h1><p style="color:' + C.soft + ';font-size:18px;max-width:520px;margin:0 auto 30px;line-height:1.6">' + esc(text) + "</p>" +
+    "<script>try{if(/\\/api\\/confirm/.test(location.pathname))localStorage.setItem('eba_nl','sub')}catch(e){}</script>" +
     '<a href="' + esc(origin) + '" style="display:inline-block;border:1px solid ' + C.red + ';color:' + C.text + ';padding:12px 26px;text-decoration:none;letter-spacing:3px">' + (fr ? "RETOUR AU SITE" : "BACK TO THE SITE") + "</a></body></html>",
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
@@ -298,13 +299,17 @@ async function handleApi(req, env, path, url) {
     catch (e) { return json({ brevo: true, error: String(e.message || e) }); }
   }
   if (path === "/api/news/test") {
-    const { site, to } = await req.json();
+    // sends the 3 example emails (confirmation, welcome, new artwork) to the site's email (Eloi)
+    const { site } = await req.json();
     if (!env.BREVO_API_KEY) return json({ error: "brevo" }, 500);
-    const dest = isEmail(to) ? to : (site.email || "eloibourque@gmail.com");
+    const dest = isEmail(site.email) ? site.email : "eloibourque@gmail.com", lang = "fr", origin = url.origin;
     const arts = (site.art || []).filter(a => imgFile(a[0]));
     const art = (site.lastArt && arts.find(a => a[0] === site.lastArt.img)) || arts.slice(-1)[0];
+    const unsub = await link(env, origin, "unsub", dest, lang);
+    await sendMail(env, site, dest, "[Test 1/3] Confirmez votre inscription · Eloi Bourque’s Art", confirmMail(site, lang, origin, origin + "/"));
+    await sendMail(env, site, dest, "[Test 2/3] Bienvenue · Eloi Bourque’s Art", welcomeMail(site, lang, origin, unsub));
     const items = cleanItems([{ k: "art", t: art ? art[1] : "", img: art ? art[0] : "" }]);
-    await announce(env, url.origin, site, items, "", dest);
+    await sendMail(env, site, dest, "[Test 3/3] " + announceSubject(items, lang), announceMail(site, lang, origin, items, origin + "/", unsub));
     return json({ ok: true, to: dest });
   }
 
