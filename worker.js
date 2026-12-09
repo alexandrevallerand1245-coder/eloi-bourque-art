@@ -7,7 +7,10 @@ const REPO = "alexandrevallerand1245-coder/eloi-bourque-art";
 const BRANCH = "main";
 // Same salted fingerprint as in index.html (the password itself is never stored)
 const ADMIN = { salt: "f622b3ba747e7e7a56689c81f2654263", h: "6c71a65b07b00d5a38fcfee6646e72c82ba52e3afcf20f9ef941c9ab1c9c9513" };
-const SAFE_PATH = /^(img|img\/t|videos)\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png|mp4|webm|mov)$/;
+const SAFE_PATH = /^(img|img\/t|videos)\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png|mp4|webm|mov)(\.\d{3})?$/;
+// Big videos are saved in pieces of 20 MB (name.mp4.001, .002, …) and joined again here, at /media/videos/name.mp4?n=pieces&s=total-size
+const PIECE = 20 * 1024 * 1024;
+const SAFE_VIDEO = /^videos\/[a-z0-9][a-z0-9-]{0,80}\.(mp4|webm)$/;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -94,9 +97,44 @@ async function handleApi(req, env, path) {
   return json({ error: "not found" }, 404);
 }
 
+async function serveVideo(req, env, ctx, url) {
+  const key = url.pathname.slice(7), n = Number(url.searchParams.get("n")), size = Number(url.searchParams.get("s"));
+  if (!SAFE_VIDEO.test(key) || !(n >= 1 && n <= 999) || !(size > 0 && size <= n * PIECE)) return new Response("Not found", { status: 404 });
+  let start = 0, end = size - 1, partial = false;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") || "");
+  if (m && (m[1] !== "" || m[2] !== "")) {
+    partial = true;
+    if (m[1] === "") start = Math.max(0, size - Number(m[2])); else { start = Number(m[1]); if (m[2] !== "") end = Math.min(end, Number(m[2])); }
+    if (start > end || start >= size) return new Response(null, { status: 416, headers: { "content-range": "bytes */" + size } });
+  }
+  const h = new Headers({ "content-type": key.endsWith(".webm") ? "video/webm" : "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=31536000, immutable", "content-length": String(end - start + 1) });
+  if (partial) h.set("content-range", "bytes " + start + "-" + end + "/" + size);
+  if (req.method === "HEAD") return new Response(null, { status: partial ? 206 : 200, headers: h });
+  const { readable, writable } = new TransformStream();
+  const pump = (async () => {
+    try {
+      for (let i = Math.floor(start / PIECE); i <= Math.floor(end / PIECE); i++) {
+        const a = Math.max(start, i * PIECE) - i * PIECE, b = Math.min(end, (i + 1) * PIECE - 1) - i * PIECE;
+        const r = await env.ASSETS.fetch(new Request(url.origin + "/" + key + "." + String(i + 1).padStart(3, "0"), { headers: { range: "bytes=" + a + "-" + b } }));
+        if (!r.ok || !r.body) throw new Error("piece " + (i + 1));
+        let body = r.body;
+        if (r.status !== 206) { // no range support: keep only the needed bytes
+          let pos = 0;
+          body = body.pipeThrough(new TransformStream({ transform(c, out) { const s = Math.max(0, a - pos), e = Math.min(c.length, b + 1 - pos); if (e > s) out.enqueue(c.subarray(s, e)); pos += c.length; } }));
+        }
+        await body.pipeTo(writable, { preventClose: true });
+      }
+      await writable.close();
+    } catch (e) { try { await writable.abort(e); } catch (x) {} }
+  })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(pump);
+  return new Response(readable, { status: partial ? 206 : 200, headers: h });
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/media/videos/") && env.ASSETS && (req.method === "GET" || req.method === "HEAD")) return serveVideo(req, env, ctx, url);
     if (url.pathname.startsWith("/api/")) {
       try { return await handleApi(req, env, url.pathname); }
       catch (e) { return json({ error: "server", detail: String(e && e.message || e) }, 502); }

@@ -803,48 +803,59 @@ async function admUploadImage(file){
   return "img/"+n;
 }
 async function admUploadImages(files){const out=[];for(let i=0;i<files.length;i++){admToast(at("Uploading image ","Téléversement de l'image ")+(i+1)+" / "+files.length+"…",0);out.push(await admUploadImage(files[i]))}admToast(at("Done. Don't forget to save.","Terminé. N'oublie pas d'enregistrer."));return out}
-// Videos: if a file is too heavy, too big or in a phone format (.mov, HEVC…), the browser converts it
-// to an HD video under 20 MB before sending it (the video plays once, in real time, while converting).
-const ADM_VMAX=20*1024*1024;
+// Videos: kept in their original quality when possible (any size).
+// Phone formats (.mov, HEVC) or 4K files are converted in the browser to a sharp 1080p MP4 (the video plays once, in real time).
 function admProbeVideo(file){return new Promise(r=>{const v=document.createElement("video"),u=URL.createObjectURL(file);v.preload="metadata";v.muted=true;
   v.onloadedmetadata=()=>{r({ok:v.videoWidth>0,w:v.videoWidth,h:v.videoHeight,d:v.duration});URL.revokeObjectURL(u)};v.onerror=()=>{r({ok:false});URL.revokeObjectURL(u)};v.src=u})}
-async function admConvertVideo(file,meta,factor){
-  factor=factor||1;
+async function admIsHevc(file){
+  const look=async b=>{const t=new TextDecoder("latin1").decode(await b.arrayBuffer());return /hvc1|hev1/.test(t)};
+  const n=4*1024*1024;return await look(file.slice(0,n))||(file.size>n&&await look(file.slice(Math.max(n,file.size-n))));
+}
+async function admConvertVideo(file,meta){
   const type=["video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>{try{return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)}catch(e){return false}});
-  if(!type||!HTMLCanvasElement.prototype.captureStream)throw new Error(at("This browser can't convert videos. Try with Chrome or Safari, or export the video as MP4 under 20 MB.","Ce navigateur ne peut pas convertir les vidéos. Essaie avec Chrome ou Safari, ou exporte la vidéo en MP4 de moins de 20 Mo."));
+  if(!type||!HTMLCanvasElement.prototype.captureStream)throw new Error(at("This browser can't convert this video. Try with Chrome or Safari on a computer, or export the video as MP4.","Ce navigateur ne peut pas convertir cette vidéo. Essaie avec Chrome ou Safari sur un ordinateur, ou exporte la vidéo en MP4."));
   const r=Math.min(1,1080/Math.min(meta.w,meta.h),1920/Math.max(meta.w,meta.h));
   const W=Math.max(2,Math.round(meta.w*r/2)*2),H=Math.max(2,Math.round(meta.h*r/2)*2);
   const dur=isFinite(meta.d)&&meta.d>0?meta.d:60;
-  const bps=Math.round(Math.max(8e5,Math.min(8e6,17*8*1024*1024/dur*factor)));
   const v=document.createElement("video"),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.src=u;
   try{
     await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error(at("This video can't be read by this browser.","Cette vidéo ne peut pas être lue par ce navigateur.")))});
     const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(v,0,0,W,H);
-    const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:bps}),chunks=[];
+    const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];
     rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const stopped=new Promise(res=>rec.onstop=res),ended=new Promise(res=>v.onended=res);
     let raf,alive=true;const paint=()=>{if(!alive)return;x.drawImage(v,0,0,W,H);raf=requestAnimationFrame(paint)};
-    const tick=setInterval(()=>admToast(at("Converting the video to HD… ","Conversion de la vidéo en HD… ")+Math.min(99,Math.round(100*v.currentTime/dur))+"%"+at(" — keep this page open and visible."," — garde cette page ouverte et visible."),0),500);
+    const tick=setInterval(()=>admToast(at("Converting the video to HD 1080p… ","Conversion de la vidéo en HD 1080p… ")+Math.min(99,Math.round(100*v.currentTime/dur))+"%"+at(" — keep this page open and visible."," — garde cette page ouverte et visible."),0),500);
     rec.start(1000);await v.play();paint();
     await ended;alive=false;cancelAnimationFrame(raf);x.drawImage(v,0,0,W,H);
     await new Promise(res=>setTimeout(res,150));rec.stop();await stopped;clearInterval(tick);
-    const blob=new Blob(chunks,{type:type.split(";")[0]});
-    if(blob.size>ADM_VMAX&&factor>0.3)return admConvertVideo(file,meta,factor*0.6);
-    if(blob.size>ADM_VMAX)throw new Error(at("This video is too long to fit in 20 MB. Please export a shorter version.","Cette vidéo est trop longue pour tenir dans 20 Mo. Exporte une version plus courte."));
-    return {blob,ext:type.startsWith("video/mp4")?"mp4":"webm",w:W,h:H};
+    return {blob:new Blob(chunks,{type:type.split(";")[0]}),ext:type.startsWith("video/mp4")?"mp4":"webm",w:W,h:H};
   }finally{URL.revokeObjectURL(u);v.removeAttribute("src")}
 }
+// Videos up to 20 MB are saved as one file. Bigger videos are saved in pieces of 20 MB (free, no size limit);
+// the server joins the pieces again when someone watches the video.
+const ADM_PIECE=20*1024*1024;
 async function admUploadVideo(file){
   const meta=await admProbeVideo(file);
   if(!meta.ok)throw new Error(at("This video format can't be read by this browser. Try opening the admin in Safari or Chrome, or export the video as MP4.","Ce format de vidéo ne peut pas être lu par ce navigateur. Essaie l'admin dans Safari ou Chrome, ou exporte la vidéo en MP4."));
   let blob=file,ext=(/\.(mp4|webm)$/i.exec(file.name)||[,""])[1].toLowerCase(),w=meta.w,h=meta.h;
-  const convert=file.size>ADM_VMAX||!ext||/quicktime/i.test(file.type)||Math.max(w,h)>1920;
+  admToast(at("Checking the video…","Vérification de la vidéo…"),0);
+  const convert=!ext||/quicktime/i.test(file.type)||Math.min(w,h)>1440||await admIsHevc(file);
   if(convert){const c=await admConvertVideo(file,meta);blob=c.blob;ext=c.ext;w=c.w;h=c.h}
-  admToast(at("Uploading video…","Téléversement de la vidéo…"),0);
-  const n=admNewName(ext);
-  await admPut("videos/"+n,blob);ADM_PREV["f:videos/"+n]=URL.createObjectURL(blob);
+  const n=admNewName(ext);let src;
+  if(blob.size<=ADM_PIECE){admToast(at("Sending the video…","Envoi de la vidéo…"),0);await admPut("videos/"+n,blob);src="videos/"+n}
+  else{
+    const count=Math.ceil(blob.size/ADM_PIECE);
+    for(let k=0;k<count;k++){
+      admToast(at("Sending the video… ","Envoi de la vidéo… ")+Math.round(100*k/count)+"%"+at(" — keep this page open."," — garde cette page ouverte."),0);
+      const piece=blob.slice(k*ADM_PIECE,(k+1)*ADM_PIECE),path="videos/"+n+"."+String(k+1).padStart(3,"0");
+      let tries=0;for(;;){try{await admPut(path,piece);break}catch(e){if(++tries>=3)throw e;await new Promise(r=>setTimeout(r,1500*tries))}}
+    }
+    src="/media/videos/"+n+"?n="+count+"&s="+blob.size;
+  }
+  ADM_PREV["f:"+src]=URL.createObjectURL(blob);
   admToast(at("Done. Don't forget to save.","Terminé. N'oublie pas d'enregistrer."));
-  return {src:"videos/"+n,vertical:h>w,ratio:w&&h?w+"/"+h:""};
+  return {src,vertical:h>w,ratio:w&&h?w+"/"+h:""};
 }
 const admName=f=>f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
 async function admTry(fn){try{await fn()}catch(e){admToast((e&&e.message)||at("Something went wrong.","Une erreur est survenue."),6000)}}
