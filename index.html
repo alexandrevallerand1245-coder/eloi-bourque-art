@@ -296,6 +296,21 @@ body.admin .adm-ed:focus{outline:2px solid var(--wet);background:rgba(163,28,26,
 .pages .adm-add,.vids .adm-add{margin:0;min-height:100%}
 body.admin #cstatus{cursor:pointer;outline:1px dashed rgba(208,42,34,.55);outline-offset:3px}
 .adm-toast{position:fixed;left:50%;bottom:5.5rem;translate:-50% 0;z-index:320;max-width:min(92vw,520px);background:var(--soot);border:1px solid var(--blood);padding:.7rem 1rem;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.closedbox{border:1px solid var(--ash);border-left:3px solid var(--blood);padding:1rem 1.2rem;margin:0 0 2rem;background:rgba(0,0,0,.25)}
+.closedbox p{margin:0 0 .6rem}
+.closedbox .closednl{color:var(--dim);margin-top:.2rem}
+.closedbox .nlf{justify-content:flex-start}
+.nl{max-width:34rem;margin:0 auto 2.5rem}
+.nl h3{font:1.4rem var(--sc);letter-spacing:.12em;margin:0 0 .3rem;color:var(--bone)}
+.nlf{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:stretch;margin-top:.8rem}
+.nlf input{flex:1 1 14rem;min-width:0;font:1rem var(--serif);color:var(--bone);background:var(--ink);border:1px solid var(--ash);padding:.6rem .75rem;border-radius:0}
+.nlf input:focus{outline:none;border-color:var(--blood)}
+.nlf .nlmsg{flex:1 1 100%;margin:.2rem 0 0;color:var(--bone);min-height:1em}
+.nlhint{font:.85rem var(--serif);color:var(--wet);margin:.4rem 0 0}
+.adm-state{font:1rem var(--sc);letter-spacing:.08em;padding:.5rem .7rem;border:1px solid var(--ash)}
+.adm-state.on{color:#7fd18b;border-color:#2f6b3a}.adm-state.off{color:var(--wet);border-color:var(--blood)}
+.adm-steps{margin:.6rem 0 1rem 1.2rem;padding:0;line-height:1.5}
+.adm-box .err{color:var(--wet);min-height:1em}
 .adm-box.wide{width:min(100%,680px)}
 .adm-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--ash)}
 .adm-row .nm{flex:1 1 100%;font:.8rem var(--sc);letter-spacing:.1em;color:var(--dim)}
@@ -384,6 +399,7 @@ body.admin .tiers .adm-add{min-height:100%;margin:0}
 
 <section class="view" id="v-commissions" aria-label="Commissions">
 <div class="page-h"><h2>Commissions</h2><span class="status" id="cstatus">Commissions open</span></div>
+<div class="closedbox" id="closedbox" hidden><p data-i18n="closed_msg">Commissions are closed for now. Thank you for your patience!</p><p class="closednl" data-i18n="closed_nl">Subscribe to the newsletter to know as soon as they reopen:</p><div class="nlslot"></div></div>
 <p class="lead" data-i18n="l_cm">Thank you for considering working with me! When it comes down to commissions/contracts, communication is key. I am open to sketch, ink or color anything that is horror-related. Want me to draw you an original monster? Count me in. An already established character like Jason Voorhees or Frankenstein’s monster? You got it. Spongebob but with a horrifying twist to it? Yes, yes and yes.<br><br>What I don’t accept, however — with the utmost respect — are the following things: Furries; NSFW content (though naked monsters/humanoids are an exception); Anything non-horror-related. Thank you!</p>
 
 <div class="tiers" id="tiers"></div>
@@ -423,6 +439,7 @@ body.admin .tiers .adm-add{min-height:100%;margin:0}
 </section>
 
 <div class="contact">
+<div class="nl" id="nl" hidden><h3 data-i18n="nl_h">Stay in the loop</h3><p data-i18n="nl_p">Get an email when new art drops or when commissions open. No spam, unsubscribe anytime.</p><div class="nlslot"></div></div>
 <a class="mail" href="mailto:eloibourque@gmail.com">eloibourque@gmail.com</a>
 <p data-i18n="c1">Please contact me on my Gmail/Instagram/Facebook for any info!</p>
 <p data-i18n="c2">See more of my artwork on Instagram <a href="https://www.instagram.com/acadian.artist/" target="_blank" rel="noopener">@acadian.artist</a></p>
@@ -473,7 +490,7 @@ let ART=SITE.art,S1=SITE.s1,S2=SITE.s2;
 const $=(s,r=document)=>r.querySelector(s);
 
 // ===== Language (EN / FR) =====
-const FR={"nav1": "Accueil", "nav2": "À propos", "nav3": "Portfolio", "nav4": "Pages de BD", "h_wel": "Bienvenue", "sub": "L’art d’Eloi Bourque", "door1": "Portfolio d’art<small>Horreur · Fantastique · Science-fiction</small>", "door2": "Pages de bande dessinée<small>The Cycle of Torment · A Gothic Murder</small>", "h_about": "À propos de moi", "a1": "Depuis mon plus jeune âge, j’ai toujours eu le réflexe d’attraper le crayon le plus proche pour dessiner. Pour trouver l’inspiration, je cherchais sur Internet des images de mes personnages préférés de jeux vidéo et de films, comme Slender Man et le Rake, le Master Chief de <em>Halo</em>, les chevaliers de <em>Castle Crashers</em>, le Yautja de <em>Predator</em>, Jack de <em>Nightmare before Christmas</em>, et bien d’autres. Je faisais défiler les images avec curiosité jusqu’à en trouver une qui m’intriguait, puis je la recopiais.", "a2": "Même si je copiais, c’était essentiel à mon développement artistique, car ça m’a fait comprendre des notions clés comme le dynamisme et l’espace en trois dimensions.", "a3": "Ce passe-temps a continué jusqu’à ce qu’on ait l’idée de suivre des cours d’art. Je dis « on » parce que ma mère, assez drôlement, après avoir vu mes dessins, s’est dit que des cours serviraient à évaluer si mon talent en valait la peine. Voyez ça comme un diagnostic, mais strictement pour la performance artistique. Elle était très enthousiaste à l’idée de me trouver un professeur!", "a4": "Une fois quelqu’un trouvé, on avait le choix entre des cours privés ou de groupe. Je voulais améliorer mes compétences au maximum, alors les cours privés allaient de soi. Mon professeur était un jeune homme fraîchement sorti de l’université à Québec, Guillaume Demers (voyez ses œuvres sur Instagram <a href=\"https://www.instagram.com/gddessine/\" target=\"_blank\" rel=\"noopener\">@gddessine</a>).", "a5": "Les résultats de notre soi-disant « diagnostic » ont été excellents : M. Demers a confirmé que j’avais assez de talent pour suivre d’autres cours avec lui. Aussi ravi que je l’étais, c’était le signe que je deviendrais un jour artiste professionnel.", "a6": "Pendant deux années complètes, il m’a enseigné des trucs et astuces pour m’améliorer en croquis, en encrage et en peinture. Chaque médium venait avec ses devoirs : dessiner des poses dynamiques, ombrer différentes formes, rendre la texture de matériaux précis, pratiquer l’anatomie et la perspective, etc. Il travaillait aussi mes points faibles, comme les visages et leurs nombreuses expressions sous différents angles.", "a7": "Rendu en 8<sup>e</sup> année, je me suis concentré sur l’école et j’ai bien réussi mes études, au prix d’arrêter mes cours d’art. Ça ne m’a quand même pas empêché de dessiner de temps en temps, car ma passion pour l’art ne s’est jamais éteinte.", "a8": "Après plusieurs réussites scolaires, j’ai réfléchi à ce que je voulais faire dans l’avenir. J’en suis venu à la conclusion que je voulais me consacrer de nouveau à mon côté artistique. Cette décision m’a mené ici, avec ce site, à créer sans relâche des personnages captivants et des histoires immersives.", "a_h4": "Inspirations constantes", "a9": "Des artistes de bande dessinée comme mon professeur Guillaume Demers, Bernie Wrightson, Sam Kieth, Frank Frazetta, Simon Bisley, Kelley Jones et Graham Ingles sont mes préférés de tous les temps et m’inspirent constamment à poursuivre mes rêves artistiques et à en faire une réalité.", "a10": "Quand vient le temps de réunir des gens autour de projets de rêve, la clé du succès, c’est la communication. J’adore écouter les autres, surtout quand vient le moment de créer des histoires passionnées. Mon but : créer de la magie en équipe!", "a11": "Merci d’avoir pris le temps de lire ceci. Ce site a été une aventure en soi à cocréer, grâce à mon bon ami Alexandre Vallerand (sur Instagram <a href=\"https://www.instagram.com/alexandre_vallerand/\" target=\"_blank\" rel=\"noopener\">@alexandre_vallerand</a>). Et maintenant, ma prochaine aventure vous attend!", "h_port": "Portfolio d’art", "l_port": "Cette page présente un généreux échantillon de projets personnels que j’ai créés. Comme je dessine l’horreur avec beaucoup d’enthousiasme, je cherche aussi à raconter de bonnes histoires à travers mon art, avec des monstres et des goules de toutes sortes, en utilisant différents médiums. Mon but a toujours été de présenter des scènes avec des personnages fascinants, mais cauchemardesques. C’est en forgeant qu’on devient forgeron, et chaque étape me rapproche de mon rêve (ou de mon cauchemar…). Travaillons ensemble!", "h_com": "Pages de BD", "l_com": "Ce portfolio sert à démontrer mes talents de conteur. Je lis des bandes dessinées depuis de nombreuses années et j’ai voulu me mettre au défi avec ces échantillons faits de A à Z. Créer des histoires effrayantes, mais captivantes, est une de mes passions. Le cinéma m’a aussi poussé à illustrer des scènes émouvantes et saisissantes en format bande dessinée. Mon rêve est de transformer mes projets personnels en réalité professionnelle. Travaillons ensemble!", "st1": "Histoire I", "st2": "Histoire II", "l_cm": "Merci de penser à travailler avec moi! Quand il est question de commandes ou de contrats, la communication est la clé. Je suis ouvert à faire le croquis, l’encrage ou la couleur de tout ce qui touche à l’horreur. Vous voulez que je vous dessine un monstre original? Comptez sur moi. Un personnage déjà connu comme Jason Voorhees ou le monstre de Frankenstein? C’est parti. Bob l’éponge, mais avec une touche d’horreur terrifiante? Oui, oui et oui.<br><br>Par contre, avec tout le respect du monde, voici ce que je n’accepte pas : les furries, le contenu NSFW (à l’exception des monstres et humanoïdes nus) et tout ce qui n’est pas lié à l’horreur. Merci!", "sp1": "<b>Demande</b>Remplissez le formulaire ci-dessous avec votre idée, vos références et votre date limite.", "sp2": "<b>Prix et dépôt</b>Je vous réponds avec un prix et un échéancier. Un dépôt de 50 % réserve votre place.", "sp3": "<b>Croquis</b>Étape facultative, mais qui peut être utile : demandez-la dans la case de description. Vous approuvez le croquis. Les changements sont les bienvenus à cette étape.", "sp4": "<b>Livraison</b>Je termine l’œuvre. Une fois le solde payé, vous recevez le fichier en pleine résolution. À noter : mes œuvres numériques sont des fichiers JPEG.", "tm1": "<h4>Avec plaisir</h4><ul><li>Monstres et créatures</li><li>Horreur et gore</li><li>Fan art</li><li>Personnages originaux</li><li>Pages de BD</li></ul>", "tm2": "<h4>Bon à savoir</h4><ul><li>Usage commercial : prix sur demande</li><li>Je publierai fort probablement l’œuvre terminée</li><li>Paiement : Interac</li></ul>", "f_h": "Demander une commande", "f1": "Nom", "f2": "Courriel", "f3": "Type", "f4": "Nombre de personnages", "f5": "Décrivez votre idée", "f6": "Références (liens)", "f7": "Usage", "f8": "Date limite (facultatif)", "f9": "Budget (facultatif)", "o1": "Personnel", "o2": "Commercial (couverture de livre, produits dérivés, jeu…)", "f_send": "Envoyer ma demande", "f_pay": "Payer mon dépôt", "f_note": "En cliquant sur « Envoyer », votre application de courriel s’ouvre avec tout déjà rempli. Vous préférez Instagram? Écrivez-moi à @acadian.artist.", "c1": "Écrivez-moi sur Gmail, Instagram ou Facebook pour toute question!", "c2": "Voyez plus de mes œuvres sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a>", "foot": "© 2026, ELOI BOURQUE ART. Tous droits réservés.", "nav6": "Vidéos de processus", "h_proc": "Vidéos de processus", "l_proc": "Cette page présente l’évolution de chaque illustration, du premier trait jusqu’à la dernière goutte de couleur. Chaque œuvre numérique est accompagnée d’une vidéo de bonne qualité qui montre mon processus et la façon dont j’applique mes compétences!", "v_h": "Premières vidéos bientôt disponibles", "v_p": "Suivez-moi sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a> pour les voir en premier.", "pe_h": "Nouvelles œuvres bientôt", "pe_p": "Le portfolio est en cours de mise à jour avec de nouvelles pièces. Revenez très bientôt!", "door3": "Commissions<small>Personnages · Créatures · Pages de BD</small>", "band1": "PORTFOLIO D’ART", "band2": "PAGES DE<br>BANDE DESSINÉE"};
+const FR={"closed_msg":"Les commissions sont fermées pour le moment. Merci de ta patience!","closed_nl":"Abonne-toi à l’infolettre pour savoir dès qu’elles rouvrent :","nl_h":"Reste à l’affût","nl_p":"Reçois un courriel quand de nouvelles œuvres sortent ou quand les commissions ouvrent. Pas de pourriel, désabonnement en tout temps.","nav1": "Accueil", "nav2": "À propos", "nav3": "Portfolio", "nav4": "Pages de BD", "h_wel": "Bienvenue", "sub": "L’art d’Eloi Bourque", "door1": "Portfolio d’art<small>Horreur · Fantastique · Science-fiction</small>", "door2": "Pages de bande dessinée<small>The Cycle of Torment · A Gothic Murder</small>", "h_about": "À propos de moi", "a1": "Depuis mon plus jeune âge, j’ai toujours eu le réflexe d’attraper le crayon le plus proche pour dessiner. Pour trouver l’inspiration, je cherchais sur Internet des images de mes personnages préférés de jeux vidéo et de films, comme Slender Man et le Rake, le Master Chief de <em>Halo</em>, les chevaliers de <em>Castle Crashers</em>, le Yautja de <em>Predator</em>, Jack de <em>Nightmare before Christmas</em>, et bien d’autres. Je faisais défiler les images avec curiosité jusqu’à en trouver une qui m’intriguait, puis je la recopiais.", "a2": "Même si je copiais, c’était essentiel à mon développement artistique, car ça m’a fait comprendre des notions clés comme le dynamisme et l’espace en trois dimensions.", "a3": "Ce passe-temps a continué jusqu’à ce qu’on ait l’idée de suivre des cours d’art. Je dis « on » parce que ma mère, assez drôlement, après avoir vu mes dessins, s’est dit que des cours serviraient à évaluer si mon talent en valait la peine. Voyez ça comme un diagnostic, mais strictement pour la performance artistique. Elle était très enthousiaste à l’idée de me trouver un professeur!", "a4": "Une fois quelqu’un trouvé, on avait le choix entre des cours privés ou de groupe. Je voulais améliorer mes compétences au maximum, alors les cours privés allaient de soi. Mon professeur était un jeune homme fraîchement sorti de l’université à Québec, Guillaume Demers (voyez ses œuvres sur Instagram <a href=\"https://www.instagram.com/gddessine/\" target=\"_blank\" rel=\"noopener\">@gddessine</a>).", "a5": "Les résultats de notre soi-disant « diagnostic » ont été excellents : M. Demers a confirmé que j’avais assez de talent pour suivre d’autres cours avec lui. Aussi ravi que je l’étais, c’était le signe que je deviendrais un jour artiste professionnel.", "a6": "Pendant deux années complètes, il m’a enseigné des trucs et astuces pour m’améliorer en croquis, en encrage et en peinture. Chaque médium venait avec ses devoirs : dessiner des poses dynamiques, ombrer différentes formes, rendre la texture de matériaux précis, pratiquer l’anatomie et la perspective, etc. Il travaillait aussi mes points faibles, comme les visages et leurs nombreuses expressions sous différents angles.", "a7": "Rendu en 8<sup>e</sup> année, je me suis concentré sur l’école et j’ai bien réussi mes études, au prix d’arrêter mes cours d’art. Ça ne m’a quand même pas empêché de dessiner de temps en temps, car ma passion pour l’art ne s’est jamais éteinte.", "a8": "Après plusieurs réussites scolaires, j’ai réfléchi à ce que je voulais faire dans l’avenir. J’en suis venu à la conclusion que je voulais me consacrer de nouveau à mon côté artistique. Cette décision m’a mené ici, avec ce site, à créer sans relâche des personnages captivants et des histoires immersives.", "a_h4": "Inspirations constantes", "a9": "Des artistes de bande dessinée comme mon professeur Guillaume Demers, Bernie Wrightson, Sam Kieth, Frank Frazetta, Simon Bisley, Kelley Jones et Graham Ingles sont mes préférés de tous les temps et m’inspirent constamment à poursuivre mes rêves artistiques et à en faire une réalité.", "a10": "Quand vient le temps de réunir des gens autour de projets de rêve, la clé du succès, c’est la communication. J’adore écouter les autres, surtout quand vient le moment de créer des histoires passionnées. Mon but : créer de la magie en équipe!", "a11": "Merci d’avoir pris le temps de lire ceci. Ce site a été une aventure en soi à cocréer, grâce à mon bon ami Alexandre Vallerand (sur Instagram <a href=\"https://www.instagram.com/alexandre_vallerand/\" target=\"_blank\" rel=\"noopener\">@alexandre_vallerand</a>). Et maintenant, ma prochaine aventure vous attend!", "h_port": "Portfolio d’art", "l_port": "Cette page présente un généreux échantillon de projets personnels que j’ai créés. Comme je dessine l’horreur avec beaucoup d’enthousiasme, je cherche aussi à raconter de bonnes histoires à travers mon art, avec des monstres et des goules de toutes sortes, en utilisant différents médiums. Mon but a toujours été de présenter des scènes avec des personnages fascinants, mais cauchemardesques. C’est en forgeant qu’on devient forgeron, et chaque étape me rapproche de mon rêve (ou de mon cauchemar…). Travaillons ensemble!", "h_com": "Pages de BD", "l_com": "Ce portfolio sert à démontrer mes talents de conteur. Je lis des bandes dessinées depuis de nombreuses années et j’ai voulu me mettre au défi avec ces échantillons faits de A à Z. Créer des histoires effrayantes, mais captivantes, est une de mes passions. Le cinéma m’a aussi poussé à illustrer des scènes émouvantes et saisissantes en format bande dessinée. Mon rêve est de transformer mes projets personnels en réalité professionnelle. Travaillons ensemble!", "st1": "Histoire I", "st2": "Histoire II", "l_cm": "Merci de penser à travailler avec moi! Quand il est question de commandes ou de contrats, la communication est la clé. Je suis ouvert à faire le croquis, l’encrage ou la couleur de tout ce qui touche à l’horreur. Vous voulez que je vous dessine un monstre original? Comptez sur moi. Un personnage déjà connu comme Jason Voorhees ou le monstre de Frankenstein? C’est parti. Bob l’éponge, mais avec une touche d’horreur terrifiante? Oui, oui et oui.<br><br>Par contre, avec tout le respect du monde, voici ce que je n’accepte pas : les furries, le contenu NSFW (à l’exception des monstres et humanoïdes nus) et tout ce qui n’est pas lié à l’horreur. Merci!", "sp1": "<b>Demande</b>Remplissez le formulaire ci-dessous avec votre idée, vos références et votre date limite.", "sp2": "<b>Prix et dépôt</b>Je vous réponds avec un prix et un échéancier. Un dépôt de 50 % réserve votre place.", "sp3": "<b>Croquis</b>Étape facultative, mais qui peut être utile : demandez-la dans la case de description. Vous approuvez le croquis. Les changements sont les bienvenus à cette étape.", "sp4": "<b>Livraison</b>Je termine l’œuvre. Une fois le solde payé, vous recevez le fichier en pleine résolution. À noter : mes œuvres numériques sont des fichiers JPEG.", "tm1": "<h4>Avec plaisir</h4><ul><li>Monstres et créatures</li><li>Horreur et gore</li><li>Fan art</li><li>Personnages originaux</li><li>Pages de BD</li></ul>", "tm2": "<h4>Bon à savoir</h4><ul><li>Usage commercial : prix sur demande</li><li>Je publierai fort probablement l’œuvre terminée</li><li>Paiement : Interac</li></ul>", "f_h": "Demander une commande", "f1": "Nom", "f2": "Courriel", "f3": "Type", "f4": "Nombre de personnages", "f5": "Décrivez votre idée", "f6": "Références (liens)", "f7": "Usage", "f8": "Date limite (facultatif)", "f9": "Budget (facultatif)", "o1": "Personnel", "o2": "Commercial (couverture de livre, produits dérivés, jeu…)", "f_send": "Envoyer ma demande", "f_pay": "Payer mon dépôt", "f_note": "En cliquant sur « Envoyer », votre application de courriel s’ouvre avec tout déjà rempli. Vous préférez Instagram? Écrivez-moi à @acadian.artist.", "c1": "Écrivez-moi sur Gmail, Instagram ou Facebook pour toute question!", "c2": "Voyez plus de mes œuvres sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a>", "foot": "© 2026, ELOI BOURQUE ART. Tous droits réservés.", "nav6": "Vidéos de processus", "h_proc": "Vidéos de processus", "l_proc": "Cette page présente l’évolution de chaque illustration, du premier trait jusqu’à la dernière goutte de couleur. Chaque œuvre numérique est accompagnée d’une vidéo de bonne qualité qui montre mon processus et la façon dont j’applique mes compétences!", "v_h": "Premières vidéos bientôt disponibles", "v_p": "Suivez-moi sur Instagram <a href=\"https://www.instagram.com/acadian.artist/\" target=\"_blank\" rel=\"noopener\">@acadian.artist</a> pour les voir en premier.", "pe_h": "Nouvelles œuvres bientôt", "pe_p": "Le portfolio est en cours de mise à jour avec de nouvelles pièces. Revenez très bientôt!", "door3": "Commissions<small>Personnages · Créatures · Pages de BD</small>", "band1": "PORTFOLIO D’ART", "band2": "PAGES DE<br>BANDE DESSINÉE"};
 let LANG="en";
 try{LANG=localStorage.getItem("lang")||"en"}catch(e){}
 if(LANG!=="fr")LANG="en";
@@ -545,6 +562,7 @@ let TIERS=SITE.tiers;
 const COMMISSIONS_OPEN=()=>SITE.open!==false,DEPOSIT_LINK=()=>SITE.deposit||"";
 const cform=$("#cform"),ftype=$("#f-type"),fnote=$("#fnote");
 function drawTiers(){
+drawClosed();
 $("#cstatus").classList.toggle("closed",!COMMISSIONS_OPEN());
 $("#cstatus").textContent=COMMISSIONS_OPEN()?tr("Commissions open","Commissions ouvertes"):tr("Commissions closed","Commissions fermées");
 const keep=ftype.selectedIndex;$("#tiers").innerHTML="";ftype.innerHTML="";
@@ -671,6 +689,37 @@ function drawBrand(){
 }
 $("#mainnav").addEventListener("click",e=>{if(e.target.closest("a")){hdr.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
 
+
+// ===== Newsletter (signup form of a free service like MailerLite) and closed commissions =====
+const nlOn=()=>!!(SITE.newsletter&&SITE.newsletter.action&&SITE.newsletter.on!==false);
+function nlForm(){
+  const f=document.createElement("form");f.className="nlf";f.noValidate=true;
+  f.innerHTML='<input type="email" required autocomplete="email"><button type="submit" class="btn"></button><p class="nlmsg" aria-live="polite"></p>';
+  const inp=f.querySelector("input"),btn=f.querySelector("button"),msg=f.querySelector(".nlmsg");
+  inp.placeholder=tr("your@email.com","ton@courriel.com");inp.setAttribute("aria-label",tr("Email address","Adresse courriel"));btn.textContent=tr("Subscribe","M’abonner");
+  f.onsubmit=async e=>{e.preventDefault();
+    if(typeof ADMIN!=="undefined"&&ADMIN){msg.textContent=tr("(Admin mode: signup is disabled here.)","(Mode admin : l’inscription est désactivée ici.)");return}
+    if(!nlOn())return;
+    const v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent=tr("Please enter a valid email address.","Entre une adresse courriel valide.");inp.focus();return}
+    const N=SITE.newsletter,fd=new FormData();for(const k in N.extra||{})fd.append(k,N.extra[k]);fd.append(N.email||"email",v);
+    btn.disabled=true;
+    try{await fetch(N.action,{method:"POST",mode:"no-cors",body:fd});inp.hidden=true;btn.hidden=true;msg.textContent=tr("Thanks! Check your inbox (and spam folder) to confirm your subscription.","Merci! Vérifie ta boîte courriel (et tes pourriels) pour confirmer ton inscription.")}
+    catch(err){msg.textContent=tr("Oops, that didn't work. Please try again later.","Oups, ça n’a pas fonctionné. Réessaie plus tard.")}
+    finally{btn.disabled=false}};
+  return f;
+}
+function drawNews(){
+  const adm=typeof ADMIN!=="undefined"&&ADMIN;
+  document.querySelectorAll(".nlslot").forEach(sl=>{sl.innerHTML="";if(nlOn()||adm)sl.append(nlForm());
+    if(adm&&!nlOn()){const h=document.createElement("p");h.className="nlhint";h.textContent=tr("Not visible to visitors: connect the newsletter in ⚙ Site settings → Newsletter.","Invisible pour les visiteurs : branche l’infolettre dans ⚙ Réglages du site → Infolettre.");sl.append(h)}});
+  $("#nl").hidden=!(nlOn()||adm);
+  document.querySelectorAll(".closednl").forEach(e=>e.hidden=!(nlOn()||adm));
+}
+function drawClosed(){
+  const closed=!COMMISSIONS_OPEN();
+  $("#closedbox").hidden=!closed;
+  cform.hidden=closed&&SITE.hideForm!==false;
+}
 // Apply language
 const langBtn=$("#lang");
 function applyLang(){
@@ -683,7 +732,7 @@ function applyLang(){
   langBtn.title=tr("Français","English");
   $("#menu").lastChild.textContent=tr("Menu","Menu");
   $(".x",lb).setAttribute("aria-label",tr("Close","Fermer"));$(".p",lb).setAttribute("aria-label",tr("Previous","Précédente"));$(".n",lb).setAttribute("aria-label",tr("Next","Suivante"));
-  drawNav();drawPages();drawSoc();drawBrand();
+  drawNav();drawPages();drawSoc();drawBrand();drawNews();
   draw();drawStories();drawVids();drawTiers();route();
   if(typeof admDecorate==="function")admDecorate();
 }
@@ -774,7 +823,7 @@ function admEnter(){
     el.contentEditable="true";el.classList.add("adm-ed");el.spellcheck=true;
     el.addEventListener("blur",admTextBlur);el.addEventListener("click",e=>{if(ADMIN&&e.target.closest("a"))e.preventDefault()})});
   $("#cstatus").addEventListener("click",admToggleOpen);
-  admDecorate();
+  admDecorate();drawNews();
   admToast(at("Click any outlined text to edit it. Use the small buttons on images to change them.","Clique sur un texte encadré pour le modifier. Utilise les petits boutons sur les images pour les changer."),6000);
 }
 function admHint(){if(!admBar)return;const h=admBar.querySelector(".hint");h.textContent=at("Editing the English version","Tu modifies la version française")+(ADM_DIRTY?at(" · unsaved changes"," · changements non enregistrés"):"");h.classList.toggle("dirty",ADM_DIRTY)}
@@ -873,7 +922,7 @@ function admTools(host,actions){
   host.append(box);
 }
 const admMove=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return false;[arr[i],arr[j]]=[arr[j],arr[i]];return true};
-function admRefresh(){drawNav();drawPages();draw();drawStories();drawVids();drawTiers();drawBrand();route();admDecorate()}
+function admRefresh(){drawNav();drawPages();draw();drawStories();drawVids();drawTiers();drawBrand();drawNews();route();admDecorate()}
 function admAddBtn(host,label,fn){host.querySelectorAll(":scope > .adm-add").forEach(x=>x.remove());const b=admEl("button",{class:"adm-add",type:"button",text:label});b.onclick=()=>admTry(fn);host.append(b)}
 
 function admDecorate(){
@@ -962,7 +1011,7 @@ const admSmall=(label,title,fn,cls)=>{const b=admEl("button",{class:"adm-btn"+(c
 function admSettings(){
   admPanel(at("Site settings","Réglages du site"),(b,render,close)=>{
     b.append(admEl("p",{text:at("Choose what you want to change. Remember to click “Save & publish” at the end.","Choisis ce que tu veux modifier. N'oublie pas de cliquer sur « Enregistrer et publier » à la fin.")}));
-    [[at("☰  Menu & pages","☰  Menu et pages"),admMenuPanel],[at("✉  Social links & email","✉  Réseaux sociaux et courriel"),admSocialPanel],[at("✒  Logo, site name & icon","✒  Logo, nom du site et icône"),admBrandPanel]]
+    [[at("☰  Menu & pages","☰  Menu et pages"),admMenuPanel],[at("✉  Social links & email","✉  Réseaux sociaux et courriel"),admSocialPanel],[at("✒  Logo, site name & icon","✒  Logo, nom du site et icône"),admBrandPanel],[at("$  Commissions: open or closed","$  Commissions : ouvertes ou fermées"),admCommPanel],[at("📬  Newsletter","📬  Infolettre"),admNewsPanel]]
       .forEach(([t,fn])=>b.append(admEl("button",{class:"adm-btn adm-big",type:"button",text:t,onclick:()=>{close();fn()}})));
     b.append(admEl("button",{class:"adm-btn adm-big adm-nuke",type:"button",text:at("☢  Erase everything (nuke)","☢  Tout effacer (nuke)"),onclick:()=>{close();admTry(admNuke)}}));
   });
@@ -1098,6 +1147,54 @@ function admDecorate2(){
       ["i","⇄",L("Replace image","Remplacer l'image"),async()=>{const f=await admPick("image/*");if(!f.length)return;p.imgs[i][0]=(await admUploadImages(f))[0];admMark();admRefresh()}],
       ["del","✕",L("Delete","Supprimer"),async()=>{if(await admConfirm(L("Delete this image?","Supprimer cette image?"),"",L("Delete","Supprimer"))){p.imgs.splice(i,1);admMark();admRefresh()}}]]));
     admAddBtn(g,L("+ Add images","+ Ajouter des images"),async()=>{const f=await admPick("image/*",true);if(!f.length)return;(await admUploadImages(f)).forEach(x=>p.imgs.push([x,""]));admMark();admRefresh()});
+  });
+}
+
+
+function admCommPanel(){
+  admPanel(at("Commissions","Commissions"),(b,render)=>{
+    const open=COMMISSIONS_OPEN();
+    b.append(admEl("p",{class:"adm-state "+(open?"on":"off"),text:open?at("Right now: commissions are OPEN.","En ce moment : les commissions sont OUVERTES."):at("Right now: commissions are CLOSED.","En ce moment : les commissions sont FERMÉES.")}));
+    b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:open?at("Close commissions","Fermer les commissions"):at("Open commissions","Ouvrir les commissions"),onclick:()=>{SITE.open=!open;admMark();drawTiers();admDecorate();render();admToast(at("Don't forget to save.","N'oublie pas d'enregistrer."))}}));
+    const chk=admEl("label",{class:"adm-chk"}),cb=admEl("input",{type:"checkbox"});cb.checked=SITE.hideForm!==false;
+    cb.onchange=()=>{SITE.hideForm=cb.checked;admMark();drawClosed()};chk.append(cb,document.createTextNode(at(" Hide the request form while closed"," Cacher le formulaire de demande quand c'est fermé")));
+    b.append(admEl("p",{}),chk);
+    b.append(admEl("p",{text:at("When closed, visitors see a message at the top of the Commissions page (click it on the page to change it) and can subscribe to the newsletter to know when you reopen. The price cards stay visible.","Quand c'est fermé, les visiteurs voient un message en haut de la page Commissions (clique dessus sur la page pour le modifier) et peuvent s'abonner à l'infolettre pour savoir quand tu rouvres. Les cartes de prix restent visibles.")}));
+  });
+}
+function admParseForm(code){
+  code=String(code||"").trim();if(!code)return null;
+  if(/^https:\/\/\S+$/.test(code)){const ml=/mailerlite/i.test(code);return {action:code,email:ml?"fields[email]":"email",extra:ml?{"ml-submit":"1",anticsrf:"true"}:{}}}
+  const doc=new DOMParser().parseFromString(code,"text/html"),f=doc.querySelector("form[action]");if(!f)return null;
+  const action=f.getAttribute("action")||"";if(!/^https:\/\//.test(action))return null;
+  const em=f.querySelector('input[type=email][name],input[name*="email" i]');if(!em)return null;
+  const extra={};f.querySelectorAll("input[type=hidden][name]").forEach(i=>{extra[i.name]=i.value});
+  if(/mailerlite/i.test(action)){extra["ml-submit"]=extra["ml-submit"]||"1";extra.anticsrf=extra.anticsrf||"true"}
+  return {action,email:em.getAttribute("name"),extra};
+}
+function admNewsPanel(){
+  admPanel(at("Newsletter","Infolettre"),(b,render)=>{
+    const N=SITE.newsletter;
+    if(N&&N.action){
+      let host="";try{host=new URL(N.action).hostname}catch(e){}
+      const on=N.on!==false;
+      b.append(admEl("p",{class:"adm-state "+(on?"on":"off"),text:(on?at("Newsletter ENABLED ✓ ","Infolettre ACTIVÉE ✓ "):at("Newsletter DISABLED: the signup form is hidden from visitors ","Infolettre DÉSACTIVÉE : le formulaire est caché aux visiteurs "))+"("+host+")"}));
+      b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:on?at("Disable the newsletter","Désactiver l'infolettre"):at("Enable the newsletter","Activer l'infolettre"),onclick:()=>{N.on=!on;admMark();drawNews();render();admToast(at("Don't forget to save.","N'oublie pas d'enregistrer."))}}));
+      b.append(admEl("p",{text:at("Subscribers and emails are managed in your newsletter account (for example MailerLite). The form appears at the bottom of every page, and on the Commissions page when commissions are closed. Disabling only hides the form: your subscribers stay in your account.","Les abonnés et les courriels se gèrent dans ton compte d'infolettre (par exemple MailerLite). Le formulaire apparaît en bas de chaque page, et sur la page Commissions quand elles sont fermées. Désactiver cache seulement le formulaire : tes abonnés restent dans ton compte.")}));
+      b.append(admSmall(at("Disconnect","Débrancher"),"",async()=>{if(await admConfirm(at("Disconnect the newsletter?","Débrancher l'infolettre?"),at("The signup form will disappear from the site. Your subscribers stay in your newsletter account.","Le formulaire disparaîtra du site. Tes abonnés restent dans ton compte d'infolettre."),at("Disconnect","Débrancher"))){delete SITE.newsletter;admMark();drawNews();render()}},"del"));
+      return;
+    }
+    b.append(admEl("p",{class:"adm-state off",text:at("Not connected yet.","Pas encore branchée.")}));
+    const ol=admEl("ol",{class:"adm-steps"});
+    [at("Create a free account at mailerlite.com.","Crée un compte gratuit sur mailerlite.com."),
+     at("In MailerLite: Forms → Embedded forms → Create a form with just an email field. Turn on “double opt-in” (recommended: people confirm by email).","Dans MailerLite : Forms → Embedded forms → crée un formulaire avec seulement un champ courriel. Active le « double opt-in » (recommandé : les gens confirment par courriel)."),
+     at("Open the form's “Embed form” tab, copy the HTML code and paste it below.","Ouvre l'onglet « Embed form » du formulaire, copie le code HTML et colle-le ci-dessous.")].forEach(t=>ol.append(admEl("li",{text:t})));
+    b.append(ol,admEl("label",{for:"adm-nlcode",text:at("Form code (or form address)","Code du formulaire (ou adresse du formulaire)")}));
+    const ta=admEl("textarea",{id:"adm-nlcode",rows:"5",placeholder:'<form action="https://assets.mailerlite.com/jsonp/…/subscribe" …>'});b.append(ta);
+    const err=admEl("p",{class:"err",text:""});b.append(err);
+    b.append(admEl("button",{class:"adm-btn adm-big go",type:"button",text:at("Connect","Brancher"),onclick:()=>{const r=admParseForm(ta.value);
+      if(!r){err.textContent=at("I couldn't find a signup form in this code. Copy the full HTML code of the embedded form.","Je ne trouve pas de formulaire d'inscription dans ce code. Copie tout le code HTML du formulaire intégré.");return}
+      SITE.newsletter=Object.assign(r,{on:true});admMark();drawNews();render();admToast(at("Newsletter connected. Don't forget to save.","Infolettre branchée. N'oublie pas d'enregistrer."),6000)}}));
   });
 }
 
