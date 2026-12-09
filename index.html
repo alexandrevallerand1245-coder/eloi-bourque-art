@@ -305,6 +305,7 @@ body.admin #cstatus{cursor:pointer;outline:1px dashed rgba(208,42,34,.55);outlin
 .adm-box label.adm-chk{display:flex;align-items:center;gap:.35rem;margin:0 .3rem;font:.9rem var(--serif);letter-spacing:0;color:var(--bone)}
 .adm-box .adm-chk input{width:auto}
 .adm-btn.adm-big{display:block;width:100%;margin:.6rem 0 0;text-align:left;font-size:1rem}
+.adm-btn.adm-nuke{margin-top:1.4rem;border-color:var(--blood);color:var(--wet)}.adm-btn.adm-nuke:hover{background:var(--blood);color:#fff}
 .cpage .lead:empty{display:none}
 body.admin .cpage .lead:empty{display:block;min-height:1.6em}
 body.admin .cpage .lead:empty::before{content:attr(data-ph);opacity:.55}
@@ -949,7 +950,22 @@ function admSettings(){
     b.append(admEl("p",{text:at("Choose what you want to change. Remember to click “Save & publish” at the end.","Choisis ce que tu veux modifier. N'oublie pas de cliquer sur « Enregistrer et publier » à la fin.")}));
     [[at("☰  Menu & pages","☰  Menu et pages"),admMenuPanel],[at("✉  Social links & email","✉  Réseaux sociaux et courriel"),admSocialPanel],[at("✒  Logo, site name & icon","✒  Logo, nom du site et icône"),admBrandPanel]]
       .forEach(([t,fn])=>b.append(admEl("button",{class:"adm-btn adm-big",type:"button",text:t,onclick:()=>{close();fn()}})));
+    b.append(admEl("button",{class:"adm-btn adm-big adm-nuke",type:"button",text:at("☢  Erase everything (nuke)","☢  Tout effacer (nuke)"),onclick:()=>{close();admTry(admNuke)}}));
   });
+}
+// ---- nuke: empties all the content of the site, then publishes right away
+async function admNuke(){
+  const word=at("ERASE","EFFACER");
+  if(!await admConfirm(at("Erase everything?","Tout effacer?"),at("This removes ALL artworks, comic pages, videos, commission cards, your added pages and all texts, then publishes the empty site right away. The menu, the site name and the © line stay, so you can still open the admin.","Ça retire TOUTES les œuvres, pages de BD, vidéos, cartes de commission, tes pages ajoutées et tous les textes, puis publie le site vide tout de suite. Le menu, le nom du site et la ligne © restent, pour que tu puisses rouvrir l'admin."),at("Continue","Continuer")))return;
+  const v=await admDialog({title:at("Last check","Dernière vérification"),text:at("Type ","Tape ")+word+at(" to erase the whole site."," pour effacer tout le site."),fields:[{k:"w",label:word}],ok:at("Erase everything","Tout effacer"),
+    validate:x=>x.w.trim().toUpperCase()===word?"":at("Type ","Tape ")+word+"."});
+  if(!v)return;
+  ART.length=0;S1.length=0;S2.length=0;VIDEOS.length=0;TIERS.length=0;SITE.pages=[];SITE.nav=(SITE.nav||[]).filter(n=>!/^p-/.test(n.v));
+  const keep=k=>/^nav/.test(k)||k==="brand"||k==="foot";
+  i18nEls.forEach(el=>{const k=el.dataset.i18n;if(keep(k))return;SITE.text.en[k]="";SITE.text.fr[k]=""});
+  if(SITE.doors)delete SITE.doors;
+  admMark();applyLang();
+  await admSave();
 }
 function admNavCommit(items){
   SITE.nav=items.map(n=>{const o={v:n.v};if(n.en)o.en=n.en;if(n.fr)o.fr=n.fr;if(n.hide)o.hide=true;return o});
