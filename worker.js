@@ -445,6 +445,14 @@ function artSlugs(site) {
   (site.art || []).forEach((a, i) => { if (!imgFile(a[0])) return; let s = slugify(a[1]) || "artwork-" + (i + 1); if (used[s]) s += "-" + (++used[s]); else used[s] = 1; out.push({ slug: s, a, i }); });
   return out;
 }
+function videoSlugs(site) {
+  const used = {}, out = [];
+  (site.videos || []).forEach((v, i) => { if (!v || v.type === "youtube" || v.type === "link" || !v.src) return; let s = slugify(v.title) || "video-" + (i + 1); if (used[s]) s += "-" + (++used[s]); else used[s] = 1; out.push({ slug: s, v, i }); });
+  return out;
+}
+const absUrl = (origin, p) => /^https?:/i.test(p) ? p : origin + (String(p).startsWith("/") ? "" : "/") + p;
+const vDate = v => (/^\d{4}-\d{2}-\d{2}$/.test(v.d || "") ? v.d : "2026-12-08") + "T12:00:00-05:00";
+const vDesc = t => "Watch Eloi Bourque draw “" + t + "” from sketch to finished horror illustration in this time-lapse process video.";
 const SECTION_META = {
   portfolio: ["Art Portfolio", "Horror, fantasy and sci-fi illustrations by Eloi Bourque, an artist based in Québec City: creatures, monsters and dark characters."],
   comics: ["Comic Pages", "Horror comic pages and short stories drawn and inked by Eloi Bourque, comic artist based in Québec City."],
@@ -476,14 +484,24 @@ async function seoPage(req, env, url) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const sec = /^\/(portfolio|comics|process|commissions|about)$/.exec(p);
   const art = /^\/art\/([a-z0-9-]{1,80})$/.exec(p);
-  if (!sec && !art) return null;
+  const vid = /^\/video\/([a-z0-9-]{1,80})$/.exec(p);
+  if (!sec && !art && !vid) return null;
   const origin = url.origin, html = await homeHtml(env, origin), site = siteData(html);
   const headers = { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" };
   if (sec) {
     const [name, desc] = SECTION_META[sec[1]];
     return new Response(withMeta(html, { title: name + " – Eloi Bourque’s Art", desc, url: origin + "/" + sec[1], start: { v: sec[1] } }), { headers });
   }
-  const found = artSlugs(site).find(x => x.slug === art[1]);
+  if (vid) {
+    const f = videoSlugs(site).find(x => x.slug === vid[1]);
+    if (f) {
+      const t = plainText(f.v.title) || "Process video", poster = imgFile(f.v.poster) ? origin + "/" + imgFile(f.v.poster) : origin + "/og.jpg";
+      const ld = { "@context": "https://schema.org", "@type": "VideoObject", name: t + " – drawing process", description: vDesc(t), thumbnailUrl: [poster], uploadDate: vDate(f.v),
+        contentUrl: absUrl(origin, f.v.src), url: origin + "/video/" + f.slug, creator: { "@type": "Person", name: "Eloi Bourque", url: origin + "/" } };
+      return new Response(withMeta(html, { title: t + " – Drawing Process Video by Eloi Bourque", desc: vDesc(t), url: origin + "/video/" + f.slug, image: poster, start: { v: "process", video: f.slug }, ld }), { headers });
+    }
+  }
+  const found = art ? artSlugs(site).find(x => x.slug === art[1]) : null;
   if (!found) return new Response(withMeta(html, { title: "Eloi Bourque’s Art", desc: "Horror illustration and comic art by Eloi Bourque.", url: origin + "/", start: { v: "portfolio" } }).replace("<head>", '<head><meta name="robots" content="noindex">'), { status: 404, headers });
   const t = plainText(found.a[1]) || "Artwork", img = origin + "/" + imgFile(found.a[0]);
   const desc = "“" + t + "”, an illustration by Eloi Bourque, horror and fantasy artist based in Québec City. See the full portfolio or commission your own artwork.";
@@ -500,7 +518,12 @@ async function sitemap(env, url) {
     u("/comics", "0.8", [...(site.s1 || []), ...(site.s2 || [])].slice(0, 900).map(p => img(p, "Comic page by Eloi Bourque")).join("")) +
     u("/process", "0.7", (site.videos || []).map(v => img(v.poster, v.title)).join("")) + u("/commissions", "0.9") + u("/about", "0.6");
   for (const s of artSlugs(site)) out += u("/art/" + s.slug, "0.7", img(s.a[0], s.a[1]));
-  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + out + "</urlset>\n",
+  for (const s of videoSlugs(site)) {
+    const t = plainText(s.v.title) || "Process video", thumb = imgFile(s.v.poster) ? origin + "/" + imgFile(s.v.poster) : origin + "/og.jpg";
+    out += u("/video/" + s.slug, "0.7", "<video:video><video:thumbnail_loc>" + x(thumb) + "</video:thumbnail_loc><video:title>" + x(t + " – drawing process") + "</video:title><video:description>" + x(vDesc(t)) +
+      "</video:description><video:content_loc>" + x(absUrl(origin, s.v.src)) + "</video:content_loc><video:publication_date>" + vDate(s.v) + "</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>");
+  }
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' + out + "</urlset>\n",
     { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=600" } });
 }
 
