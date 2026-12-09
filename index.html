@@ -1181,7 +1181,7 @@ function admNewsPanel(){
       N.on=!on;admMark();drawNews();render();admToast(at("Don't forget to save.","N'oublie pas d'enregistrer."))}}));
     const field=(id,label,key,ph,type)=>{b.append(admEl("label",{for:id,text:label}));const i=admEl("input",{id,type:type||"text",placeholder:ph||""});i.value=N[key]||"";
       i.oninput=()=>{const v=i.value.trim();if(v)N[key]=v;else delete N[key];admMark();drawNews()};b.append(i)};
-    field("adm-nfrom",at("Sender address (must be verified in Brevo)","Adresse d'expédition (doit être vérifiée dans Brevo)"),"from","infolettre@eloibourque.com","email");
+    field("adm-nfrom",at("Sender address (must be verified in Brevo)","Adresse d'expédition (doit être vérifiée dans Brevo)"),"from","infolettre@eloibourqueart.com","email");
     field("adm-nname",at("Sender name","Nom de l'expéditeur"),"name","Eloi Bourque’s Art");
     field("adm-naddr",at("Mailing address shown at the bottom of emails (required by Canada's anti-spam law)","Adresse postale affichée au bas des courriels (exigée par la loi canadienne anti-pourriel)"),"address","Québec, QC, Canada");
     const chk=admEl("label",{class:"adm-chk"}),cb=admEl("input",{type:"checkbox"});cb.checked=N.auto!==false;
@@ -1197,8 +1197,8 @@ function admNewsPanel(){
     const det=admEl("details",{class:"adm-steps-box"});det.append(admEl("summary",{text:at("How to connect Brevo (free, once)","Comment brancher Brevo (gratuit, une seule fois)")}));
     const ol=admEl("ol",{class:"adm-steps"});
     [at("Create a free account at brevo.com.","Crée un compte gratuit sur brevo.com."),
-     at("In Brevo: Settings → Senders, domains & dedicated IPs → Domains → add eloibourque.com and authenticate it (Brevo can do it automatically with Cloudflare, or add the DNS records it gives you in Cloudflare → eloibourque.com → DNS).","Dans Brevo : Paramètres → Expéditeurs, domaines et IP dédiées → Domaines → ajoute eloibourque.com et authentifie-le (Brevo peut le faire automatiquement avec Cloudflare, sinon ajoute les enregistrements DNS qu'il te donne dans Cloudflare → eloibourque.com → DNS)."),
-     at("Senders → add the sender infolettre@eloibourque.com, named “Eloi Bourque’s Art”.","Expéditeurs → ajoute l'expéditeur infolettre@eloibourque.com, nommé « Eloi Bourque’s Art »."),
+     at("In Brevo: Settings → Senders, domains & dedicated IPs → Domains → add eloibourqueart.com and authenticate it (Brevo can do it automatically with Cloudflare, or add the DNS records it gives you in Cloudflare → eloibourqueart.com → DNS).","Dans Brevo : Paramètres → Expéditeurs, domaines et IP dédiées → Domaines → ajoute eloibourqueart.com et authentifie-le (Brevo peut le faire automatiquement avec Cloudflare, sinon ajoute les enregistrements DNS qu'il te donne dans Cloudflare → eloibourqueart.com → DNS)."),
+     at("Senders → add the sender infolettre@eloibourqueart.com, named “Eloi Bourque’s Art”.","Expéditeurs → ajoute l'expéditeur infolettre@eloibourqueart.com, nommé « Eloi Bourque’s Art »."),
      at("SMTP & API → API keys → generate a key and copy it.","SMTP et API → Clés API → génère une clé et copie-la."),
      at("Cloudflare → project “art” → Settings → Variables and secrets → Add → type Secret, name BREVO_API_KEY, paste the key → Deploy.","Cloudflare → projet « art » → Settings → Variables and secrets → Add → type Secret, nom BREVO_API_KEY, colle la clé → Deploy."),
      at("Here: enter the sender address and your mailing address, enable the newsletter, send yourself a test, then click “Save & publish”.","Ici : entre l'adresse d'expédition et ton adresse postale, active l'infolettre, envoie-toi un test, puis clique sur « Enregistrer et publier ».")].forEach(t=>ol.append(admEl("li",{text:t})));
