@@ -522,7 +522,8 @@ function playVid(v){
     f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=t;vframe.append(f);
     vcap.innerHTML="";vcap.append(t+"  ·  ");const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+encodeURIComponent(v.id);a.target="_blank";a.rel="noopener";a.textContent=tr("Open on YouTube","Ouvrir sur YouTube");vcap.append(a);
   }else{
-    const vd=document.createElement("video");vd.preload="auto";vd.src=ADM_PREV["f:"+v.src]||v.src;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
+    const vd=document.createElement("video");vd.preload="auto";vd.src=ADM_PREV["f:"+v.src]||(/^videos\//.test(v.src)?"/media/"+v.src:v.src);
+    vd.onerror=()=>{if(!vd.dataset.retry&&/^\/media\/videos\/[^?]+$/.test(vd.getAttribute("src")||"")){vd.dataset.retry=1;vd.src=v.src;vd.play().catch(()=>{})}};vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.loop=true;vd.muted=true;if(v.poster)vd.poster=T(v.poster,1200);vframe.append(vd);vcap.textContent=t;
   }
   vb.classList.add("on");document.body.style.overflow="hidden";$(".x",vb).focus();
 }

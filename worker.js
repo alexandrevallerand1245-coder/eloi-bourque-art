@@ -97,8 +97,38 @@ async function handleApi(req, env, path) {
   return json({ error: "not found" }, 404);
 }
 
+// One video file: ask for the requested bytes; if they come back whole, keep only the requested part.
+function parseRange(header, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header || "");
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let start, end = size - 1;
+  if (m[1] === "") start = Math.max(0, size - Number(m[2])); else { start = Number(m[1]); if (m[2] !== "") end = Math.min(end, Number(m[2])); }
+  return start > end || start >= size ? { bad: true } : { start, end };
+}
+async function serveSingle(req, env, ctx, url, key) {
+  const range = req.headers.get("range");
+  const r = await env.ASSETS.fetch(new Request(url.origin + "/" + key, { headers: range ? { range } : {} }));
+  if (r.status !== 200 && r.status !== 206) return new Response("Not found", { status: 404 });
+  const h = new Headers({ "content-type": key.endsWith(".webm") ? "video/webm" : "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=31536000, immutable" });
+  if (r.status === 206 || !range) {
+    for (const k of ["content-length", "content-range", "etag", "last-modified"]) if (r.headers.get(k)) h.set(k, r.headers.get(k));
+    return new Response(req.method === "HEAD" ? null : r.body, { status: r.status, headers: h });
+  }
+  const size = Number(r.headers.get("content-length") || 0);
+  const rg = size ? parseRange(range, size) : null;
+  if (!rg) { if (size) h.set("content-length", String(size)); return new Response(req.method === "HEAD" ? null : r.body, { status: 200, headers: h }); }
+  if (rg.bad) { try { await r.body.cancel(); } catch (e) {} return new Response(null, { status: 416, headers: { "content-range": "bytes */" + size } }); }
+  h.set("content-range", "bytes " + rg.start + "-" + rg.end + "/" + size); h.set("content-length", String(rg.end - rg.start + 1));
+  if (req.method === "HEAD") { try { await r.body.cancel(); } catch (e) {} return new Response(null, { status: 206, headers: h }); }
+  let pos = 0;
+  const body = r.body.pipeThrough(new TransformStream({ transform(c, out) { const s = Math.max(0, rg.start - pos), e = Math.min(c.length, rg.end + 1 - pos); if (e > s) out.enqueue(c.subarray(s, e)); pos += c.length; if (pos > rg.end) out.terminate(); } }));
+  return new Response(body, { status: 206, headers: h });
+}
+
 async function serveVideo(req, env, ctx, url) {
-  const key = url.pathname.slice(7), n = Number(url.searchParams.get("n")), size = Number(url.searchParams.get("s"));
+  const key = url.pathname.slice(7);
+  if (!url.searchParams.has("n")) return SAFE_VIDEO.test(key) ? serveSingle(req, env, ctx, url, key) : new Response("Not found", { status: 404 });
+  const n = Number(url.searchParams.get("n")), size = Number(url.searchParams.get("s"));
   if (!SAFE_VIDEO.test(key) || !(n >= 1 && n <= 999) || !(size > 0 && size <= n * PIECE)) return new Response("Not found", { status: 404 });
   let start = 0, end = size - 1, partial = false;
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") || "");
